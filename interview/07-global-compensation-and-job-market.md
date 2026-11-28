@@ -47,4 +47,4 @@ These are decision-making guidelines, not a guarantee of a compensation outcome.
 <!-- nav-footer -->
 ---
 
-**Navigate:** [← 05. Trends](05-trends.md) · [Section hub](README.md) · [08. AI Engineer Resume and Portfolio Playbook →](08-ai-engineer-resume-and-portfolio-playbook.md) · [Site index](https://adilshamim8.github.io/AI-Engineering/)
+**Navigate:** [← 06. Selecting companies](06-company-and-role-selection.md) · [Section hub](README.md) · [08. AI Engineer Resume and Portfolio Playbook →](08-ai-engineer-resume-and-portfolio-playbook.md) · [Site index](https://adilshamim8.github.io/AI-Engineering/)

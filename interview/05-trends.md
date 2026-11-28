@@ -607,4 +607,4 @@ Testing how effectively you use AI tools:
 <!-- nav-footer -->
 ---
 
-**Navigate:** [← 04. After the Interview](04-after-the-interview.md) · [Section hub](README.md) · [07. Global Compensation and Job Market →](07-global-compensation-and-job-market.md) · [Site index](https://adilshamim8.github.io/AI-Engineering/)
+**Navigate:** [← 04. After the Interview](04-after-the-interview.md) · [Section hub](README.md) · [06. Selecting companies →](06-company-and-role-selection.md) · [Site index](https://adilshamim8.github.io/AI-Engineering/)
