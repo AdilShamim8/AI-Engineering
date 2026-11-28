@@ -31,7 +31,7 @@ This repository covers **four core pillars**:
 ```
 103_Agentic AI/
 │
-├── 📁 01-Planning & Reasoning/
+├── 📁 [01-Planning & Reasoning/](./01-Planning%20%26%20Reasoning/README.md)
 │   ├── 📄 1. Foundations of Agentic Planning.md
 │   ├── 📄 2. Reasoning Patterns in LLM Systems.md
 │   ├── 📄 3. Single-Agent Planning.md
@@ -43,16 +43,16 @@ This repository covers **four core pillars**:
 │   ├── 📄 9. Failure Modes in Planning Systems.md
 │   └── 📄 10. Evaluation of Reasoning Systems.md
 │
-├── 📁 02-Agent Protocols/
+├── 📁 [02-Agent Protocols/](./02-Agent%20Protocols/README.md)
 │   ├── 📄 1. Introduction to Model Context Protocol (MCP).md
 │   ├── 📄 2. Tool Interface Standardization.md
 │   ├── 📄 3. Client–Server Architecture for Agents.md
 │   └── 📄 4. Capability Discovery.md
 │
-├── 📁 03-Agentic AI Frameworks/
+├── 📁 [03-Agentic AI Frameworks/](./03-Agentic%20AI%20Frameworks/README.md)
 │   └── 📄 Frameworks & Libraries.md
 │
-├── 📁 04-Multi-Agent Orchestration/
+├── 📁 [04-Multi-Agent Orchestration/](./04-Multi-Agent%20Orchestration/README.md)
 │   ├── 📄 1. Multi-Agent Collaboration Patterns.md
 │   └── 📄 2. Human-in-the-Loop & Production Safety.md
 │
