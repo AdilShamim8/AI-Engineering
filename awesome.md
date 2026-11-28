@@ -13,6 +13,7 @@ The previous list contained nonexistent repositories, placeholder discussion ide
 - [RAG Interview Questions and Answers Hub](https://github.com/KalyanKS-NLP/RAG-Interview-Questions-and-Answers-Hub) — Community practice questions; not a verified record of employer interviews.
 - [Awesome Generative AI Guide](https://github.com/aishwaryanr/awesome-generative-ai-guide) — Community learning and interview-preparation resources.
 - [This guide's interview preparation](interview/README.md) — Practice topics and the evidence limits of historical interview accounts.
+- [This guide's answered question banks](interview/02-questions.md) — 426 expert-answered questions across theory, coding, design, behavioral and assignments, plus [company selection](interview/06-company-and-role-selection.md).
 
 Use the employer's current instructions for interview format and permitted tools. Question banks do not establish that a specific company currently asks a question.
 
