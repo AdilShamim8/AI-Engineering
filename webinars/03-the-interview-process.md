@@ -421,6 +421,8 @@ David Okonkwo's advice:
 
 *This note is part of the AI Engineering Field Guide — Webinars section (Updated: September 16, 2026).*
 
+*For the full answered question banks and the current process guide, see the [interview section](../interview/README.md).*
+
 <!-- nav-footer -->
 ---
 
