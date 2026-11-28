@@ -6,6 +6,8 @@
 
 ## Handling Offers
 
+> Your offer leverage was decided weeks ago: [how you sequenced the processes](06-company-and-role-selection.md) determines which offers are live at the same time. If they aren't overlapping now, that's the next cycle's lesson.
+
 ### Evaluation Criteria
 
 When you receive an offer, evaluate it across these dimensions:
