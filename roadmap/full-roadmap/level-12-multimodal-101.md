@@ -281,6 +281,7 @@ a working multimodal application that survives real inputs, whose latency and co
 
 - [Curated multimodal resources](../../awesome.md)
 - [Portfolio project ideas](../../portfolio/README.md)
+- [Interview practice: multimodal LLM questions](../../interview/questions/01-theory.md) — answered
 
 ---
 
