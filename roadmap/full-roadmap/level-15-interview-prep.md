@@ -194,7 +194,8 @@ demonstrate that you can reason like an AI engineer under interview conditions, 
 ## In this repository
 
 - [Interview preparation section](../../interview/README.md)
-- [Interview question bank (theory, coding, system design, behavioral)](../../interview/02-questions.md)
+- [Interview question bank (theory, coding, system design, behavioral)](../../interview/02-questions.md) — all 426 answers live in the six category files
+- [Selecting companies & interviews](../../interview/06-company-and-role-selection.md) — build the tiered target list before scheduling any interview
 - [Resume & portfolio playbook](../../interview/08-ai-engineer-resume-and-portfolio-playbook.md)
 
 ---
