@@ -119,6 +119,8 @@ An agent that reviews pull requests with full codebase context: reads the diff, 
 
 ---
 
+When you're ready to interview, your differentiator is production judgment: rehearse the [coding drills](../interview/questions/02-coding.md) (production hardening is your home turf) and the [system-design bank](../interview/questions/04-ai-system-design.md), where deployment and gateway questions dominate.
+
 *You already ship reliable software. Now ship reliable AI software — the engineering discipline you have is what the AI industry needs most.*
 
 <!-- nav-footer -->
