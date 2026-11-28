@@ -6,6 +6,8 @@
 
 > **Every question is answered in full** in the companion file: [Interview Answers — the 100 questions, answered](interview-answers.md). Each outline below is the original one-line checklist; the companion expands it into a complete, speakable model answer.
 
+> **Need more than 100?** The [interview section's six question banks](../../interview/02-questions.md) hold 426 answered questions — theory, coding, project deep-dive, AI system design, behavioral and home assignments — cross-referenced with the [company-selection guide](../../interview/06-company-and-role-selection.md) for deciding which interviews to target first.
+
 ---
 
 ## Question types
