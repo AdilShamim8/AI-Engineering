@@ -141,6 +141,7 @@ an AI system designed to remain safe even when the model makes a bad decision or
 - [Safety & guardrails curriculum](../../104_LLMOps/4.%20Safety%20%26%20Guardrails/1.%20Input%20Safety.md)
 - [Prompt injection & jailbreak defense note](../../104_LLMOps/4.%20Safety%20%26%20Guardrails/4.%20Prompt%20Injection%20%26%20Jailbreak%20Defense.md)
 - [Governance curriculum](../../104_LLMOps/5.%20Governance/1.%20Data%20Governance.md)
+- [Interview practice: safety, guardrails and injection questions](../../interview/questions/01-theory.md) — answered
 
 ---
 
