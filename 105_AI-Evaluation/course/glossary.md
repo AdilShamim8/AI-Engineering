@@ -288,7 +288,7 @@
 
 ## Cross-references
 
-- [Course hub](README.md) · [Section 105 — AI Evaluation](../README.md)
+- [Course hub](README.md) · [Section 105 — AI Evaluation](../README.md) · [Evaluation interview bank](../../interview/questions/01-theory.md)
 
 <!-- nav-footer -->
 ---
