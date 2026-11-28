@@ -102,7 +102,9 @@ Inspect each dataset's license, origin, annotations and split. Keep real observa
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) — AI application observability and evaluation.
 - [OpenTelemetry Python](https://github.com/open-telemetry/opentelemetry-python) — Python telemetry APIs and SDK.
 - [LiteLLM](https://github.com/BerriAI/litellm) — Provider integration and gateway tooling.
+- [TensorZero](https://github.com/tensorzero/tensorzero) — Inference gateway with experimentation, evaluation and optimization workflows.
 - [vLLM](https://github.com/vllm-project/vllm) — Model inference and serving engine.
+- [SGLang](https://github.com/sgl-project/sglang) — Fast serving with structured generation and runtime constraints.
 - [Text Embeddings Inference](https://github.com/huggingface/text-embeddings-inference) — Serving text-embedding models.
 
 Protect sensitive data in traces. Measure first-token and full-completion latency separately and include infrastructure costs in serving comparisons.
