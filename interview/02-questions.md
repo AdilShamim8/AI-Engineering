@@ -25,6 +25,7 @@ The biggest shifts from 2024 to 2026:
 | Behavioral | [questions/05-behavioral.md](questions/05-behavioral.md) | Culture fit, AI ethics, ambiguity, stakeholder communication — **answered** |
 | Home Assignments | [questions/06-home-assignments.md](questions/06-home-assignments.md) | Take-home projects, RAG builds, agent systems, evaluation frameworks — **answered** |
 | Production Case Studies | [09-real-world-case-studies.md](09-real-world-case-studies.md) | 4 full production design solutions: Financial RAG, Coding Agent, Voice Bot, LLM Gateway |
+| Selecting Companies | [06-company-and-role-selection.md](06-company-and-role-selection.md) | Three-tier target lists, which interviews to accept or decline, sequencing for offer leverage |
 | Global Compensation | [07-global-compensation-and-job-market.md](07-global-compensation-and-job-market.md) | Verified 2026 salary benchmarks, equity structures, and counter-offer scripts |
 | Resume & Portfolio | [08-ai-engineer-resume-and-portfolio-playbook.md](08-ai-engineer-resume-and-portfolio-playbook.md) | ATS filters, XYZ bullet point formulas, and 60-second GitHub repo audit checklist |
 
