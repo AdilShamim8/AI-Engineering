@@ -68,7 +68,7 @@ Can you explain why a deterministic workflow was insufficient? Which failure doe
 
 Write an architecture decision record with context, alternatives, evidence, selected design, consequences, owner, and revisit trigger. Expert-level documentation makes uncertainty and tradeoffs inspectable; naming more frameworks does not replace that work.
 
-The [evidence policy](../research/evidence-policy.md) and [dated source manifest](../research/sources.json) apply to every deliverable.
+The [evidence policy](../research/evidence-policy.md) and [dated source manifest](../research/sources.json) apply to every deliverable. When the exit criteria are met, rehearse defending the deliverables against the [project deep-dive probes](../interview/questions/03-project-deep-dive.md) — they are the closest simulation of a senior interview loop.
 
 <!-- nav-footer -->
 ---
