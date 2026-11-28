@@ -329,6 +329,16 @@ def rag_query(query, documents):
 
 ---
 
+## Production Hardening Drills
+
+The least glamorous and most differentiating coding questions: the wrapping code that makes model calls survive production. Interviewers at companies that actually run AI systems ask these because they've been paged by their absence.
+
+- Implement retry with exponential backoff and jitter around a rate-limited LLM API call.
+  - **A:** The contract: retry only transient errors (HTTP 429, 500, 502, 503, 504, timeouts), never permanent ones (400, 401, 403, 422 — retrying a bad request is a loop), and respect the server's `Retry-After` header when present. Core loop: attempt the call; on a transient failure compute delay = min(cap, base * 2**attempt) with base ~0.5–1s and cap ~30–60s, then sleep delay * (0.5 + random()) — full jitter, which spreads concurrent clients instead of synchronizing them into a thundering herd on the provider; on a permanent error or the max-attempts budget (2–4 retries), raise with the last error attached. Two details that decide hires: (1) classify before retrying — read the status code and body; a 429 with a quota-exhausted message means stop, not back off; (2) budget the *total* time, not just attempts — a 45s overall deadline with 30s sleeps is a broken config. Async version: `await asyncio.sleep(delay)` never `time.sleep` in an event loop; production: tenacity (`@retry(wait=wait_exponential_jitter(...), retry=retry_if_exception_type(...), stop=stop_after_attempt(4))`), which also gives you per-attempt logging. Close with the escalation path: retries exhausted → circuit breaker or fallback model, and metrics on retry rate — a rising retry rate is an incident signal, not a fact of life.
+
+
+---
+
 ## How to Prepare
 
 ### Week-by-Week Plan
