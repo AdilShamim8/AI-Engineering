@@ -79,6 +79,7 @@ Two complete roadmaps for becoming an AI engineer, plus a full interview-prepara
 - [Skills that get you hired](interview/03-get-hired.md) — baseline expectations, differentiators, and portfolio strategy
 - [After the interview](interview/04-after-the-interview.md) — handling offers, rejections, and salary negotiation
 - [Interview trends](interview/05-trends.md) — AI cheating, AI-proctored rounds, context engineering interviews
+- [Selecting companies & interviews](interview/06-company-and-role-selection.md) — three-tier targeting, which interviews to accept or decline, sequencing processes for offer leverage
 - [Global compensation & negotiation guide](interview/07-global-compensation-and-job-market.md) — compare dated local evidence and written offer terms
 - [Resume & portfolio playbook](interview/08-ai-engineer-resume-and-portfolio-playbook.md) — ATS optimization, high-impact bullet formulas, and 60-second GitHub repo audit checklist
 - [Production system design case studies](interview/09-real-world-case-studies.md) — illustrative design exercises and validation requirements
