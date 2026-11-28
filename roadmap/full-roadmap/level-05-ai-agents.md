@@ -229,6 +229,7 @@ a real agent that demonstrates planning + tools + state + recovery + controlled 
 - [MCP curriculum](../../103_Agentic%20AI/02-Agent%20Protocols/1.%20Introduction%20to%20Model%20Context%20Protocol%20%28MCP%29.md)
 - [Multi-agent orchestration curriculum](../../103_Agentic%20AI/04-Multi-Agent%20Orchestration/1.%20Multi-Agent%20Collaboration%20Patterns.md)
 - [Memory systems curriculum](../../102_AI-Application-Development/04-Memory/1.%20Introduction%20to%20Memory%20in%20AI%20Systems.md)
+- [Interview practice: agents, tool calling and MCP questions](../../interview/questions/01-theory.md) — answered
 
 ---
 
