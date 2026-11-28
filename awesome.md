@@ -140,6 +140,10 @@ Collections provide discovery, not independent verification of every deployment 
 
 Test actual permissions, data boundaries and side effects. Passing a scanner does not establish complete resistance to injection or leakage.
 
+## Speech and voice
+
+- [Whisper](https://github.com/openai/whisper) — Open-source speech recognition; use faster-whisper for production serving throughput.
+
 ## Model implementation references
 
 - [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) — Model documentation and associated references.
