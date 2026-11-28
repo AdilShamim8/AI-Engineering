@@ -186,6 +186,7 @@ Agent safety evaluation
 - **[The LLM Evaluations course](../../105_AI-Evaluation/course/README.md)** — a complete step-by-step curriculum layer for this level: 19 lectures of video-by-video English notes and transcripts (foundations → eval methods → offline/online → benchmarks → leaderboards → model selection → RAG evaluation → production monitoring), built from a full Hindi-language course and cross-linked to the knowledge-base notes above — with a [glossary](../../105_AI-Evaluation/course/glossary.md), [self-assessment quiz](../../105_AI-Evaluation/course/flashcards.md), and [cheat sheet](../../105_AI-Evaluation/course/cheatsheet.md) for revision
 - [RAG evaluation & benchmarking note (RAGAS, TruLens, DeepEval)](../../102_AI-Application-Development/03-RAG/6.%20RAG%20Evaluation%20%26%20Benchmarking%20%28RAGAS%2C%20TruLens%2C%20DeepEval%29.md)
 - [Evidence policy for measurable claims](../../research/evidence-policy.md)
+- [Interview practice: evaluation and LLM-as-a-judge questions](../../interview/questions/01-theory.md) — answered
 
 ---
 
