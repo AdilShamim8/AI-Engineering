@@ -51,6 +51,8 @@ Record package and model versions before running examples. A historical notebook
 - [Google Agent Development Kit](https://github.com/google/adk-python) — Python toolkit for agent applications.
 - [Pydantic AI](https://github.com/pydantic/pydantic-ai) — Typed Python interfaces and application tooling.
 - [smolagents](https://github.com/huggingface/smolagents) — Hugging Face's lightweight agent library.
+- [Letta](https://github.com/letta-ai/letta) — Agent memory and state management.
+- [Mem0](https://github.com/mem0ai/mem0) — Memory layer for AI applications.
 
 Choose tools against a measured workflow. A framework alone does not establish correctness, authorization or production readiness.
 
