@@ -17,7 +17,7 @@ The [pinned real-job dataset](../research/README.md) contains raw advertisements
 
 Application engineering often involves connecting models, data, tools and user interfaces; model engineering includes training, adaptation and inference systems; platform engineering makes these workflows reliable. These responsibilities can coexist in the same role. The upstream taxonomy is an analysis convention, not a universal boundary between professions.
 
-For development, learn software fundamentals, data handling, model limitations, evaluation and operations. Advance by producing evidence: reproducible experiments, permission tests, failure analysis, deployment measurements and architecture decisions. The [advanced learning path](../learning-paths/advanced-engineering.md) provides concrete exit criteria.
+For development, learn software fundamentals, data handling, model limitations, evaluation and operations. Advance by producing evidence: reproducible experiments, permission tests, failure analysis, deployment measurements and architecture decisions. The [advanced learning path](../learning-paths/advanced-engineering.md) provides concrete exit criteria. To convert that evidence into offers, the [interview section](../interview/README.md) covers the process, all six answered question banks, and [which companies to target first](../interview/06-company-and-role-selection.md).
 
 <!-- nav-footer -->
 ---
