@@ -229,6 +229,22 @@ The most time-intensive format, usually at startups:
 - Create a test dataset of 30+ examples
   - **A:** Source examples honestly: real documents — news, papers, product docs — with reference summaries you write or curate, not 30 LLM-generated summaries of LLM-generated documents, which is circular and skews easy. Cover the distribution: varied lengths and domains, extractive and abstractive reference styles, and deliberate hard cases — number- and entity-dense passages (ROUGE-sensitive), contradictory source material (faithfulness stress), long documents that stress context handling. Each example: source, reference summary, metadata (domain, length bucket), and a note on why it's included. Hand-label a subset of roughly ten for judge calibration — it doubles as your metric-validation set. Time: about an hour of focused sourcing. Mistakes: homogeneous examples (same length, same domain), references that are just the first two sentences, which makes ROUGE meaningless, and no metadata, so you can't slice results to discover where the metrics break.
 - Time: 4 hours
+## Defending the Take-Home: The Live Deep-Dive
+
+Most take-homes end in a 60-minute walkthrough where the team probes your submission. This session — not the submission — is usually where the offer decision is made, because it's the only time they see how you think about your own code.
+
+### What Gets Probed
+
+- "Why did you choose this architecture?" — expect the question on every major decision, and have a two-part answer: what you chose, what you rejected, and the specific reason. "I used a simple synchronous pipeline because at 3 hours I had no evidence async would matter; here's where it would break first" beats a sophisticated architecture you can't defend. The strongest move is volunteering the rejected alternative before they ask — it shows the decision was made, not defaulted.
+- "What would you do differently with more time?" — the most reliable question in the format. Answer with a prioritized list tied to failure evidence, not a wish list: "the citation verifier first, because two of my demo failures were citation mismatches," then reranking, then the rate-limit edge case. Saying "nothing, it's complete" is the single worst answer in this genre.
+- "Walk me through this code." — they will pick a file and make you read it aloud. If you can't explain a line — because an AI assistant wrote it and you moved past it — that discovery happens in front of the panel. Every line in your submission must survive the question "why is this here?"
+- Live modifications — "add a filter for X" or "handle this edge case." They're testing whether you can move in the codebase you claim to have written. This is where AI-generated-but-uninternalized submissions collapse: adding a parameter to code you don't genuinely understand takes ten visible minutes of flailing.
+- "How did you use AI tools?" — asked increasingly directly, sometimes with your git history in front of them. The winning answer demonstrates command either way: "I used an assistant for the test scaffolding; here's the diff I reviewed and what I changed," or "I didn't, because the task was small enough that verification would cost more than writing." What fails is discovery of tool use you didn't disclose, and code you can't discuss at line level.
+
+### Running the Session Well
+
+Open with a 5-minute framing before any demo: the task as you understood it, your time budget and how you allocated it, the two or three decisions that defined the submission, and one known weakness you'd fix first. Framing first means the panel probes on your terms. Demo the golden path once, then show the failure handling — a deliberately triggered timeout or refusal demonstrates more engineering than five minutes of happy path. Keep the terminal visible and honest: when something breaks live (it often does), narrating the diagnosis calmly is a *better* signal than a flawless run, because that's the actual job. Close by asking what their team would have done differently — it converts the session into a technical conversation between peers, which is the frame you want them holding when they write the debrief.
+
 
 ## Best Practices for Submission
 
