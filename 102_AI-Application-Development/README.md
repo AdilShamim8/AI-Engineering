@@ -219,21 +219,21 @@ This curriculum is designed for:
 ```
 102_AI-Application-Development/
 │
-├── 📂 01-Orchestration/
+├── 📂 [01-Orchestration/](./01-Orchestration/README.md)
 │   ├── 1. Introduction to Orchestration.md
 │   ├── 2. Core Orchestration Patterns.md
 │   ├── 3. Structured Output.md
 │   └── 4. Tool Integration & Function Calling.md
 │
-├── 📂 02-Vector Databases/
+├── 📂 [02-Vector Databases/](./02-Vector%20Databases/README.md)
 │   ├── 1. Introduction to Vector Databases.md
 │   ├── 2. Embeddings & Vector Space Fundamentals.md
 │   └── 3. Ecosystem & Tools.md
 │
-├── 📂 03-RAG/
+├── 📂 [03-RAG/](./03-RAG/README.md)
 │   └── README.md  →  Full curriculum at linked repo
 │
-├── 📂 04-Memory/
+├── 📂 [04-Memory/](./04-Memory/README.md)
 │   ├── 1. Introduction to Memory in AI Systems.md
 │   ├── 2. Types of Memory.md
 │   ├── 3. Memory Storage Mechanisms.md
@@ -243,7 +243,7 @@ This curriculum is designed for:
 │   ├── 7. Memory Failure Modes.md
 │   └── 8. Tools & Frameworks for Memory Management.md
 │
-├── 📂 05-Fine-Tuning/
+├── 📂 [05-Fine-Tuning/](./05-Fine-Tuning/README.md)
 │   ├── 1. Fine-Tuning Fundamentals.md
 │   ├── 2. Pretraining vs Fine-Tuning.md
 │   ├── 3. Supervised Fine-Tuning (SFT).md
@@ -258,7 +258,7 @@ This curriculum is designed for:
 │   ├── 12. Adapter Management & Versioning.md
 │   └── 13. Deployment of Fine-Tuned Models.md
 │
-└── 📂 06-AI-Automation/
+└── 📂 [06-AI-Automation/](./06-AI-Automation/README.md)
     ├── 1. Introduction to AI Automation.md
     ├── 2. Automation Design Patterns.md
     ├── 3. Tool Integration for Automation.md
