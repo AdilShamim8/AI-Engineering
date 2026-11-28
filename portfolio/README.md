@@ -483,6 +483,8 @@ The [advanced path](../learning-paths/advanced-engineering.md) defines exit crit
 
 For project **specifications with "done when" criteria** (as opposed to built repositories), see the [12 portfolio projects in the accelerated roadmap](../roadmap/accelerated-roadmap/projects.md).
 
+When a project is ready, rehearse defending it against the [project deep-dive probes](../interview/questions/03-project-deep-dive.md) — every question there is one a panel can ask about the work above.
+
 <!-- nav-footer -->
 ---
 
