@@ -190,6 +190,7 @@ a complete RAG application that goes substantially beyond a basic retrieve → s
 - [Vector databases curriculum](../../102_AI-Application-Development/02-Vector%20Databases/1.%20Introduction%20to%20Vector%20Databases.md)
 - [Complete RAG curriculum (7 notes)](../../102_AI-Application-Development/03-RAG/README.md)
 - [Advanced RAG patterns note](../../102_AI-Application-Development/03-RAG/5.%20Advanced%20RAG%20Patterns%20%28GraphRAG%2C%20Self-RAG%2C%20Corrective%20RAG%29.md)
+- [Interview practice: RAG, retrieval and vector-search questions](../../interview/questions/01-theory.md) — answered
 
 ---
 
