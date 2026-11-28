@@ -74,6 +74,7 @@ Choose tools against a measured workflow. A framework alone does not establish c
 - [pgvector](https://github.com/pgvector/pgvector) — Vector similarity search for PostgreSQL.
 - [Weaviate](https://github.com/weaviate/weaviate) — Vector database and search implementation.
 - [FAISS](https://github.com/facebookresearch/faiss) — Dense-vector similarity search and clustering library; not a complete application database.
+- [MarkItDown](https://github.com/microsoft/markitdown) — Document-to-markdown conversion for ingestion pipelines.
 
 ## Evaluation and datasets
 
