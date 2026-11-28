@@ -15,6 +15,7 @@ Individual references in [the consolidated question collection](questions/questi
 - [Getting hired](03-get-hired.md) — demonstrate engineering judgment through inspectable project evidence.
 - [After the interview](04-after-the-interview.md) — questions for evaluating an offer and starting a role.
 - [Interview trends](05-trends.md) — discussion topics; verify company-specific claims before reuse.
+- [Selecting companies & interviews](06-company-and-role-selection.md) — three-tier targeting, which interviews to accept or decline, and how to sequence processes for leverage.
 - [Compensation comparison](07-global-compensation-and-job-market.md) — compare dated, location-specific evidence and written offer terms.
 - [Resume and portfolio](08-ai-engineer-resume-and-portfolio-playbook.md) — communicate your own measured work truthfully.
 - [System-design exercises](09-real-world-case-studies.md) — illustrative architectures and validation requirements, not verified production deployments.
