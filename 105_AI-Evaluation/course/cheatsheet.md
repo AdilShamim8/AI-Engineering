@@ -105,6 +105,7 @@ Tracing (`@traceable`) → dashboards (P95 latency, cost) → alerts → built-i
 
 - [Course hub](README.md) · [Glossary](glossary.md) · [Self-assessment quiz](flashcards.md)
 - [Section 105 — AI Evaluation](../README.md) — the reference layer beneath this course
+- [The interview banks](../../interview/questions/01-theory.md) — evaluation questions with expert answers, for rehearsing what this cheat sheet teaches
 
 <!-- nav-footer -->
 ---
