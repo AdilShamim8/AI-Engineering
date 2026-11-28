@@ -57,8 +57,7 @@ This course teaches you to handle **all of the above** — from first principles
 │   ├── 3. Containerization & Infrastructure.md
 │   ├── 4. Model Serving (Self-Hosted).md
 │   ├── 5. Scaling & Performance.md
-│   └── 📁 6. CI/
-│       └── CD for AI Systems.md
+│   └── 6. CI-CD for AI Systems.md
 │
 ├── 📁 3. Observability/                # Logging, monitoring & alerting
 │   ├── 1. Request & Trace Logging.md

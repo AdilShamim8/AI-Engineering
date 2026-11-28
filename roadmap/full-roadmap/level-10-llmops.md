@@ -239,7 +239,7 @@ a deployed LLM application where every change is versioned and evaluated before 
 ## In this repository
 
 - [LLMOps curriculum (deployment, observability, safety, governance)](../../104_LLMOps/README.md)
-- [CI/CD for AI systems note](../../104_LLMOps/2.%20Deployment/6.%20CI/CD%20for%20AI%20Systems.md)
+- [CI/CD for AI systems note](../../104_LLMOps/2.%20Deployment/6.%20CI-CD%20for%20AI%20Systems.md)
 - [Alerting & incident response note](../../104_LLMOps/3.%20Observability/5.%20Alerting%20%26%20Incident%20Response.md)
 
 ---
