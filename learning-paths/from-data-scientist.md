@@ -113,6 +113,8 @@ An agent that reads ML experiment logs, analyzes model performance across runs, 
 
 ---
 
+When you're ready to interview, evaluation is your superpower — the [LLM-as-a-judge depth topic](../interview/questions/01-theory.md) and the [evaluation platform design answer](../interview/questions/04-ai-system-design.md) are your strongest rounds; shore up the [production hardening drills](../interview/questions/02-coding.md) where ML backgrounds are usually weakest.
+
 *You already know how to measure quality. Now build the systems that deliver it reliably.*
 
 <!-- nav-footer -->
