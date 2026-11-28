@@ -45,13 +45,13 @@ This course teaches you to handle **all of the above** — from first principles
 ```
 104_LLMOps/
 │
-├── 📁 1. UX & Product Design/          # Human-AI interaction patterns & design
+├── 📁 [1. UX & Product Design/](./1.%20UX%20%26Product%20Design/README.md)          # Human-AI interaction patterns & design
 │   ├── 1. AI Interaction Design.md
 │   ├── 2. Trust & Transparency.md
 │   ├── 3. Latency & Responsiveness.md
 │   └── 4. Feedback & Control.md
 │
-├── 📁 2. Deployment/                   # Architecture, infra & CI/CD for AI
+├── 📁 [2. Deployment/](./2.%20Deployment/README.md)                   # Architecture, infra & CI/CD for AI
 │   ├── 1. Deployment Architectures.md
 │   ├── 2. Backend Deployment.md
 │   ├── 3. Containerization & Infrastructure.md
@@ -59,14 +59,14 @@ This course teaches you to handle **all of the above** — from first principles
 │   ├── 5. Scaling & Performance.md
 │   └── 6. CI-CD for AI Systems.md
 │
-├── 📁 3. Observability/                # Logging, monitoring & alerting
+├── 📁 [3. Observability/](./3.%20Observability/README.md)                # Logging, monitoring & alerting
 │   ├── 1. Request & Trace Logging.md
 │   ├── 2. Token, Cost & Latency Monitoring.md
 │   ├── 3. Workflow-Level Monitoring.md
 │   ├── 4. Quality & Behavior Monitoring.md
 │   └── 5. Alerting & Incident Response.md
 │
-├── 📁 4. Safety & Guardrails/          # Securing LLM apps end-to-end
+├── 📁 [4. Safety & Guardrails/](./4.%20Safety%20%26%20Guardrails/README.md)          # Securing LLM apps end-to-end
 │   ├── 1. Input Safety.md
 │   ├── 2. Output Filtering.md
 │   ├── 3. Tool Safety.md
@@ -74,7 +74,7 @@ This course teaches you to handle **all of the above** — from first principles
 │   ├── 5. Policy & Usage Controls.md
 │   └── 6. Human-in-the-Loop Safeguards.md
 │
-├── 📁 5. Governance/                   # Compliance, risk & identity
+├── 📁 [5. Governance/](./5.%20Governance/README.md)                   # Compliance, risk & identity
 │   ├── 1. Data Governance.md
 │   ├── 2. Access & Identity Management.md
 │   ├── 3. Model & Prompt Governance.md
@@ -82,7 +82,7 @@ This course teaches you to handle **all of the above** — from first principles
 │   ├── 5. Risk Management & Documentation.md
 │   └── 6. Auditability & Transparency.md
 │
-├── 📁 6. Managed AI Platforms/         # Cloud-hosted AI platform options
+├── 📁 [6. Managed AI Platforms/](./6.%20Managed%20AI%20Platforms/README.md)         # Cloud-hosted AI platform options
 │   ├── 1. What Managed AI Platforms Provide.md
 │   ├── 2. Core Capabilities.md
 │   ├── 3. Deployment & Scaling Features.md
