@@ -20,7 +20,7 @@ The job-posting analysis below was executed against a pinned checkout of the ori
 
 The older τ-bench README directs readers to τ³-bench. The current repository warns that `banking_knowledge` scores before and after version 1.0.1 are not comparable. Pin the task version and grading version before comparing results.
 
-These are primary, identifiable resources. They are a selected evidence set, not a survey of every dataset in the world. Simulated tasks are labeled as such and are not used as evidence of real-world deployment outcomes.
+These are primary, identifiable resources. They are a selected evidence set, not a survey of every dataset in the world. Simulated tasks are labeled as such and are not used as evidence of real-world deployment outcomes. The same evidence discipline applies to the [interview materials](../interview/README.md): dated anecdotes are kept separate from verified claims, and the question banks teach the difference.
 
 ## Reproduce the real job-posting analysis
 
