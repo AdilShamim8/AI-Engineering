@@ -19,7 +19,7 @@ A curriculum and field guide for building, evaluating and operating AI systems.
 | "I want full depth, at my own pace" | [Full Roadmap](roadmap/full-roadmap/README.md) | 16 levels · 286 sessions · 100% coverage from software fundamentals to interview prep |
 | "I need to learn one specific topic" | [Curriculum sections 101–106](#technical-curriculum-101106) | Reference knowledge base — open just the section you need |
 | "I'm switching from another engineering role" | [Learning Paths](learning-paths/README.md) | Transition guides from data / backend / frontend / ML engineering, with durations |
-| "I have an interview coming up" | [Interview Preparation](interview/README.md) | The process, 100 answered questions, system design, negotiation |
+| "I have an interview coming up" | [Interview Preparation](interview/README.md) | The process, 426 answered questions across six banks, system design, negotiation |
 
 ### The curriculum, in learning order
 
