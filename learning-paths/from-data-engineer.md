@@ -117,6 +117,8 @@ Build a system that monitors data streams, detects anomalies using LLM reasoning
 
 ---
 
+When you're ready to interview, lead with data-pipeline judgment: the [data & evaluation probes](../interview/questions/03-project-deep-dive.md) and the ingestion-heavy design answers in the [system-design bank](../interview/questions/04-ai-system-design.md) are where your background reads as senior.
+
 *Your data engineering instincts are an asset — pipeline thinking, data quality obsession, and infrastructure skills are exactly what AI systems need. Just add the LLM layer on top.*
 
 <!-- nav-footer -->
