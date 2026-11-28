@@ -119,7 +119,7 @@ The curriculum is organized into **3 progressive modules**, each building on the
 
 > *"You cannot engineer what you don't understand. This module removes all uncertainty about what LLMs actually are."*
 
-**Directory:** `01-LLM 101/`
+**Directory:** [01-LLM 101/](./01-LLM%20101/README.md) — see the unit README for reading order and interview relevance
 
 This module is a complete, layered breakdown of Large Language Models — from the philosophical concept of language modeling down to the engineering tradeoffs of running them in production. Each file corresponds to a distinct conceptual layer.
 
@@ -406,7 +406,7 @@ The most important file for production engineers. Every major way LLMs fail — 
 
 > *"Anyone can write a prompt that works once. A senior AI engineer writes prompts that work on the 1,000,000th request."*
 
-**Directory:** `02-Prompt Engineering/`
+**Directory:** [02-Prompt Engineering/](./02-Prompt%20Engineering/README.md) — see the unit README for reading order and interview relevance
 
 This module treats prompting as an engineering discipline — not a collection of tricks. Every file builds on the previous one toward production-grade prompt systems.
 
@@ -574,7 +574,7 @@ Not optional. Every LLM application deployed publicly is a potential attack surf
 
 > *"Prompt engineering is what you put in the prompt. Context engineering is what you architect around the model."*
 
-**Directory:** `03-Context Engineering/`
+**Directory:** [03-Context Engineering/](./03-Context%20Engineering/README.md) — see the unit README for reading order and interview relevance
 
 Context Engineering is the newest and most advanced discipline in LLM application development. It answers: *given a fixed model and a fixed task, how do you maximize performance by engineering the information environment the model operates in?*
 
