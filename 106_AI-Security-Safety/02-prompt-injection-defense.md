@@ -65,6 +65,10 @@ Don't hand-build every payload: the [public benchmark corpus](07-security-safety
 
 Previous: [Threat modeling](01-threat-modeling.md) · Next: [Red teaming](03-red-teaming.md)
 
+---
+
+*Interview practice:* the prompt-injection depth topic in the [theory bank](../interview/questions/01-theory.md) — direct vs indirect, layered defense, supply chain — extends this note to interview depth.
+
 <!-- nav-footer -->
 ---
 
