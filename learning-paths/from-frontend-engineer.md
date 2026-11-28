@@ -155,6 +155,8 @@ Build a complete AI-powered SaaS product: user auth, subscription billing, AI fe
 
 ---
 
+When you're ready to interview, your edge is the product surface: the [UX & product design unit](../104_LLMOps/README.md) maps directly to the AI product-sense questions in the [behavioral bank](../interview/questions/05-behavioral.md), and streaming UX questions in the [coding bank](../interview/questions/02-coding.md).
+
 *You already know how to build what users see. Now learn to build what makes it smart — and become the rare engineer who can do both.*
 
 <!-- nav-footer -->
