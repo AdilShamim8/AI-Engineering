@@ -6,6 +6,8 @@
 
 ---
 
+*Interview note:* the safety, guardrails and injection questions in the [theory bank](../interview/questions/01-theory.md) rehearse this section in interview form — including the injection-depth and supply-chain topics.
+
 ## Why this section exists
 
 The [full roadmap](../roadmap/full-roadmap/level-08-ai-security.md) rates AI security at 7/10 for on-the-job importance with a blunt justification: *"Prompt injection and data leaks are real risks in any system that uses tools or private data. One incident can be very costly."* Between when that roadmap was written and this review, the field accumulated evidence for exactly how costly:
