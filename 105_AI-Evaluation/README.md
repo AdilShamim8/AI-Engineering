@@ -6,6 +6,8 @@
 
 ---
 
+*Interview note:* the [evaluation questions in the theory bank](../interview/questions/01-theory.md) — including the LLM-as-a-judge depth topic — rehearse this section's material in interview form.
+
 ## Why this section exists
 
 Evaluation is the discipline that separates AI *demos* from AI *systems*. The [full roadmap](../roadmap/full-roadmap/level-07-llm-evaluations.md) rates LLM evaluations at **10/10 for on-the-job importance** — "without evals, every change is a guess" — and at 8/10 for interviews, where *"How would you know your system works?"* is increasingly the decisive question. Yet most learning material treats evaluation as an afterthought: a metric name here, a tool logo there. This section gives the topic a dedicated home.
