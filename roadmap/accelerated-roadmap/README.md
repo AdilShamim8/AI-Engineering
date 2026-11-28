@@ -33,6 +33,7 @@ RAG is the longest module (32 days) because it is the most frequently asked inte
 
 - [**Interview Prep — the 100 questions**](interview-questions.md) — question types, all 100 questions with strong-answer outlines, and how to practice (mock interview loop with a 3-round structure and scoring rubric).
 - [**Interview Answers — all 100 answered in full**](interview-answers.md) — every question expanded into a complete, speakable model answer, mirroring the question bank section by section.
+- [**The full interview section**](../../interview/README.md) — process, company selection, 426 answered questions across six banks, negotiation, and the resume playbook.
 - [**Portfolio Projects**](projects.md) — 12 fully specified projects with must-haves, stretch goals, suggested data and "done when" criteria, plus a portfolio-selection table by target role and a list of projects to avoid.
 
 ---
