@@ -770,6 +770,12 @@
 - **Week 4**: Cover cost optimization, safety, fine-tuning, and LLM theory based on your target companies.
 - **Week 5+**: Practice explaining concepts out loud. Form opinions. Write about what you've learned.
 
+### How to practice with this bank (the 3-pass method)
+
+This file is 426-answer-scale dense — don't read it once. Pass one, **coverage**: skim every `###` heading and read only the questions, marking the ones you can't answer cleanly; that's your personal gap list, and it's different for everyone. Pass two, **depth**: work through your marked topics' answers slowly — for each, close the file and re-explain the answer out loud in 60 seconds; if you stall, you memorized words instead of the idea, so re-read and retry. Pass three, **pressure**: have a friend (or an LLM, prompted to probe follow-ups like "why?" and "what breaks?") fire the marked questions at you in random order with a 90-second answer limit — the randomization and time pressure are the point, because that's the interview's shape.
+
+Three rules make the passes work. First, the `**A:**` entries are model answers, not scripts — deliver the reasoning in your own words; interviewers detect recitation by the third sentence. Second, every answer here has a "production angle" — when you practice, push yourself to attach one real example from your own work, because that's the move that separates hired candidates from well-prepared ones. Third, log misses: after each pass, write the three questions you fumbled worst at the top of your notes; those become pass two's starting point next session.
+
 ---
 
 ## Sources
