@@ -118,6 +118,8 @@ An agent that ingests production alerts, correlates with deployment history and 
 
 ---
 
+When you're ready to interview, your risk is answering like a researcher: drill the [cost engineering](../interview/questions/01-theory.md) and [inference serving](../interview/questions/01-theory.md) topics — the questions where API-era answers differ most from training-era ones.
+
 *You already build production systems with models. Now build them with APIs — it's faster, cheaper, and more capable than you expect.*
 
 <!-- nav-footer -->
