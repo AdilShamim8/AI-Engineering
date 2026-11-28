@@ -71,6 +71,10 @@ Rank findings by *consequence × reachability*, then map each to a layer from th
 
 Previous: [Prompt injection defense](02-prompt-injection-defense.md) · Next: [Agent & MCP security](04-agent-mcp-security.md)
 
+---
+
+*Interview practice:* safety-awareness questions in the [theory bank](../interview/questions/01-theory.md) probe red-teaming judgment; the [behavioral bank](../interview/questions/05-behavioral.md) drills the "refused to build something unsafe" story.
+
 <!-- nav-footer -->
 ---
 
