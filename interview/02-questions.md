@@ -18,6 +18,7 @@ The biggest shifts from 2024 to 2026:
 
 | Category | File | Focus |
 |----------|------|-------|
+| **Totals** | **426 answered questions** | **Theory 260 · Behavioral 44 · Home assignments 43 · Coding 27 · Deep-dive 28 · System design 24** |
 | Theory | [questions/01-theory.md](questions/01-theory.md) | LLMs, RAG, agents, context engineering, evaluation, monitoring, cost optimization, safety, fine-tuning, MCP — **answered** |
 | Coding | [questions/02-coding.md](questions/02-coding.md) | Live coding, ML implementation, AI coding, AI-assisted rounds, code review — **answered** |
 | Project Deep Dive | [questions/03-project-deep-dive.md](questions/03-project-deep-dive.md) | Presenting past projects, trade-off reasoning, production awareness — **answered** |
