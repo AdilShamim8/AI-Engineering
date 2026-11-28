@@ -325,6 +325,8 @@ Some companies (especially Anthropic, OpenAI, and mission-driven startups) requi
 
 ## Job Search and Networking
 
+See [Selecting companies & interviews](06-company-and-role-selection.md) first — the tiered target list and the sequencing rules that make these sources productive rather than scattered.
+
 ### Where to Find AI Engineering Jobs (2026)
 
 | Source | Quality | Notes |
