@@ -396,3 +396,64 @@ Implement `precision`, `recall`, `f1` from a confusion matrix without libraries,
 
 - scikit-learn classification metrics documentation — the definitions and a worked confusion-matrix reference (scikit-learn.org/stable/modules/model_evaluation.html).
 - This repository's [evaluation fundamentals](../../105_AI-Evaluation/01-evaluation-fundamentals.md) and [102 curriculum](../../102_AI-Application-Development/README.md).
+
+
+
+---
+
+## 7. Your PM wants "an AI agent" for the workflow. When is agent autonomy actually justified, and when is a workflow the right answer?
+
+**Competency:** D — Applied AI engineering · **Difficulty:** mid–high; the 2026 version of "should we use ML?" · **Prerequisites:** [103's planning foundations](../../103_Agentic%20AI/01-Planning%20&%20Reasoning/README.md)
+
+### First-principles intuition
+
+An "agent" is a model in a loop with tools: decide → act → observe → repeat until done or budget-exhausted. A "workflow" is code you wrote that calls a model zero or more times at fixed points. The question is never *can* we build an agent — it's **how much of the path between input and outcome can be decided at runtime rather than designed time.** The more the *sequence of steps itself* depends on what the model finds along the way, the more autonomy earns its complexity premium. Fixed paths with variable content want workflows; variable paths want agents — and nobody escapes the bill for autonomy: debugging probabilistic control flow, bounding cost/latency, and safety-scoping a system that *chooses* its own actions.
+
+### The 60-second interview answer
+
+"I'd start from the workflow, not the agent: enumerate the steps, and mark which ones genuinely need the model, and which of those need *branching decided at runtime*. A fixed pipeline with a couple of model calls — extract, then summarize — is a workflow: deterministic, testable, cheap to debug. Autonomy earns its premium only when the path is unpredictable: the system must choose *which tool next* based on what it just observed, iterate until a quality bar is met, or handle an open-ended task space. And when we do build an agent, it ships with the production harness: iteration and cost budgets, tool scopes, a stop condition, and a trace — because an unbounded agent loop is an outage and a bill, not a feature. So my answer to the PM is a question: which step has a path we can't write down in advance? If we can write it down, we don't need an agent."
+
+### Worked example — same product, two right answers
+
+Task: "process inbound support tickets."
+
+**Workflow version** (right when): 90% of tickets are known types. Steps fixed in code: classify → look up account → draft reply from templates + retrieved policy → send if confidence ≥ threshold, else queue for human. Deterministic path, per-ticket cost capped, one model call per stage, failure = one bad draft caught by the confidence gate. Easy to eval: per-stage metrics.
+
+**Agent version** (right when): the 10% messy tier — multi-account billing disputes, partial refunds with policy exceptions, "close my account and export my data." The *next step depends on what the investigation finds*: fetch invoice → discover a prorated charge → check a second policy doc → compute a correction → draft a bespoke resolution. No fixed path covers these, so a tool-using agent with a budget (max 12 tool calls, $0.15/ticket), read-only auth on billing data, human approval on anything that issues money, and a mandatory trace per run.
+
+The interview-grade closing: **the workflow handles the head of the distribution; the agent handles the tail — and the router between them is itself a cheap classifier.** Deploying the agent on 100% of tickets would multiply cost and failure modes tenfold for zero head-of-distribution gain.
+
+### Common incorrect answers
+
+- **"Agents are the modern way; workflows are legacy"** — inversion of the economics: autonomy trades debuggability and cost for flexibility you often don't need.
+- **"ReAct every time"** — ReAct-style loops are one pattern, useful when intermediate observations change the next step; a map-reduce batch or a fixed chain is simpler and stronger for the fixed-path cases.
+- **"We'll cap the risk with a better prompt"** — budgets, scopes, and stop conditions are *engineering* controls; prompts are behavior tuning. Risk lives in the tool layer (deep-dive [4](00-deep-dives.md)).
+- **"Multi-agent is the next step up"** — adds coordination failure modes; only earns its keep when tasks parallelize or need isolated contexts/tools (see [multi-agent patterns](../../103_Agentic%20AI/04-Multi-Agent%20Orchestration/README.md)).
+
+### Trade-offs to raise unprompted
+
+- **Debugging:** workflow failures are step-local; agent failures require traces (the [observability unit](../../104_LLMOps/3.%20Observability/README.md) is the toolkit).
+- **Cost & latency floors:** a workflow's cost is a sum you can quote; an agent's cost is a distribution you must *bound* — hence budgets, not estimates.
+- **Evaluation:** workflows eval per stage; agents eval task completion under the budget — with a separate eval for *staying* within budget (reward-hacking the loop is real).
+- **The escalation ladder:** fixed workflow → workflow with one model-in-the-loop decision → router + agent for the messy tier → full autonomy. Move up one rung only with evidence from the rung below.
+
+### Follow-up questions to expect
+
+1. "How do you stop an agent that loops?" (Max-iterations + no-progress detection (same tool+args repeatedly) + a wall-clock/cost budget; kill and resume from the last checkpoint, don't retry blind.)
+2. "How do you eval an agent's *choices*, not just its final answer?" (Per-step validity on traces; tool-selection accuracy against a labeled set; budget adherence rate.)
+3. "When would you fine-tune the agent's router/brain?" (When the *decision* distribution is stable and errors persist after prompting — same failure-mode logic as deep-dive [2](00-deep-dives.md).)
+
+### Exercise
+
+Take a real workflow you know (expense approval, release-notes generation, anything). Write the step list, mark each step deterministic or judgment, then mark each judgment step *fixed-order* or *runtime-branching*. If nothing is runtime-branching, write the two-sentence note declining the agent and the workflow that ships instead — that note is the interview answer. If one step branches, spec it: tools, budget, stop condition, trace.
+
+### Scoring criteria
+
+- **3:** clear workflow-vs-agent criterion (decide-at-runtime vs. designed-time), with one honest example of each.
+- **4:** the router + tail-coverage pattern with budgets and approval gates, the debugging/eval asymmetry, and a disciplined "decline the agent" note.
+
+### References
+
+- "ReAct: Synergizing Reasoning and Acting in Language Models", Yao et al., 2022 — the canonical agent loop, and its own limitations.
+- Anthropic engineering, "Building effective agents" (workflow vs. agent patterns), 2024.
+- This repository's [planning & reasoning unit](../../103_Agentic%20AI/01-Planning%20&%20Reasoning/README.md) and [agent evaluation topics](01-theory.md).
