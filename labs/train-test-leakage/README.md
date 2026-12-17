@@ -4,7 +4,7 @@
 
 ## The problem
 
-Deep-dive [8](../interview/questions/00-deep-dives.md) walks the *diagnosis*; this lab makes you *reproduce it in miniature and fix it in code*. The fixture plants the two most common leaks — **group-structure leakage** (users sliced across train/test) and **time-travel features** (`days_open`, a post-decision value) — then your split protocols must contain them. The tests don't just check your code: they *demonstrate* that the leaky split scores visibly higher than the honest one, which is the whole lesson, empirically.
+Deep-dive [8](../../interview/questions/00-deep-dives.md) walks the *diagnosis*; this lab makes you *reproduce it in miniature and fix it in code*. The fixture plants the two most common leaks — **group-structure leakage** (users sliced across train/test) and **time-travel features** (`days_open`, a post-decision value) — then your split protocols must contain them. The tests don't just check your code: they *demonstrate* that the leaky split scores visibly higher than the honest one, which is the whole lesson, empirically.
 
 ## The fixture (deterministic, provenance-stated)
 
@@ -66,4 +66,4 @@ All O(n log n) or better (one sort for time, one pass for grouping). The real tr
 
 ## Provenance
 
-Original exercise, fixture, and tests written for this repository (November 2026). The leak taxonomy follows Kaufman et al., "Leakage in Data Mining" (2012) and the scikit-learn cross-validation/pipeline documentation; the LLM-eval connection follows the repository's [evaluation dataset engineering](../105_AI-Evaluation/06-evaluation-datasets.md).
+Original exercise, fixture, and tests written for this repository (November 2026). The leak taxonomy follows Kaufman et al., "Leakage in Data Mining" (2012) and the scikit-learn cross-validation/pipeline documentation; the LLM-eval connection follows the repository's [evaluation dataset engineering](../../105_AI-Evaluation/06-evaluation-datasets.md).

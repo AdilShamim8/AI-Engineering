@@ -54,7 +54,7 @@ python3 labs/run_tests.py retry-resilience
 ## Interview follow-ups
 
 1. "What breaks if you deploy this for 5,000 concurrent clients?" (Synchronized retry waves — jitter exists precisely to de-synchronize them; also provider rate limits: backoff must respect `Retry-After`.)
-2. "Where does the circuit breaker plug in?" (Around this wrapper: fast retries for blips, the breaker for sustained outages — see the [coding drills](../interview/questions/02-coding.md).)
+2. "Where does the circuit breaker plug in?" (Around this wrapper: fast retries for blips, the breaker for sustained outages — see the [coding drills](../../interview/questions/02-coding.md).)
 3. "Why not retry streams the same way?" (A stream that dies mid-way may have emitted tokens; retrying re-generates and re-bills the whole thing — idempotency keys or resumable ranges, not blanket retry — see lab 5.)
 
 ## Complexity & trade-offs

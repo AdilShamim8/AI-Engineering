@@ -4,20 +4,20 @@
 
 ## Why labs and not more questions
 
-The banks ([theory](interview/questions/01-theory.md), [coding](interview/questions/02-coding.md), …) teach you to *explain*; these labs make you *build and debug* — the round that follows the explanation round. Each lab is sized for one sitting (30–60 minutes), is mapped to a [competency](interview/00-competency-framework.md), and cross-references the [deep-dive](interview/questions/00-deep-dives.md) whose reasoning it exercises in code.
+The banks ([theory](../interview/questions/01-theory.md), [coding](../interview/questions/02-coding.md), …) teach you to *explain*; these labs make you *build and debug* — the round that follows the explanation round. Each lab is sized for one sitting (30–60 minutes), is mapped to a [competency](../interview/00-competency-framework.md), and cross-references the [deep-dive](../interview/questions/00-deep-dives.md) whose reasoning it exercises in code.
 
 ## The labs
 
 | # | Lab | Competency | Tests | Pairs with |
 |---|---|---|---|---|
-| 1 | [attention-softmax](attention-softmax/README.md) — stable softmax, scaled dot-product attention, causal mask | C | 8/8 | [Deep-dive 1](interview/questions/00-deep-dives.md) |
-| 2 | [metrics-from-scratch](metrics-from-scratch/README.md) — confusion matrix, P/R/F1, recall@k, precision@k | B, E | 7/7 | [Deep-dive 6](interview/questions/00-deep-dives.md) |
-| 3 | [train-test-leakage](train-test-leakage/README.md) — grouped/time splits, time-travel audit, the leak demo | B, E | 5/5 | [Deep-dive 8](interview/questions/00-deep-dives.md) |
+| 1 | [attention-softmax](attention-softmax/README.md) — stable softmax, scaled dot-product attention, causal mask | C | 8/8 | [Deep-dive 1](../interview/questions/00-deep-dives.md) |
+| 2 | [metrics-from-scratch](metrics-from-scratch/README.md) — confusion matrix, P/R/F1, recall@k, precision@k | B, E | 7/7 | [Deep-dive 6](../interview/questions/00-deep-dives.md) |
+| 3 | [train-test-leakage](train-test-leakage/README.md) — grouped/time splits, time-travel audit, the leak demo | B, E | 5/5 | [Deep-dive 8](../interview/questions/00-deep-dives.md) |
 | 4 | [retry-resilience](retry-resilience/README.md) — retry/backoff/jitter, error classification | F | 5/5 | Coding drills |
-| 5 | [streaming-sse](streaming-sse/README.md) — SSE parser: deltas, stops, caps, aborts, TTFT | F | 7/7 | [Deep-dive 5](interview/questions/00-deep-dives.md) |
-| 6 | [tool-authorization](tool-authorization/README.md) — the injection containment gate | G, F | 7/7 | [Deep-dive 4](interview/questions/00-deep-dives.md) |
-| 7 | [retrieval-chunking](retrieval-chunking/README.md) — chunking, cosine ranking, recall@k | D, E | 8/8 | [Deep-dive 2](interview/questions/00-deep-dives.md) |
-| 8 | [eval-failure-taxonomy](eval-failure-taxonomy/README.md) — open/axial coding, saturation | E | 7/7 | [Deep-dive 3](interview/questions/00-deep-dives.md) |
+| 5 | [streaming-sse](streaming-sse/README.md) — SSE parser: deltas, stops, caps, aborts, TTFT | F | 7/7 | [Deep-dive 5](../interview/questions/00-deep-dives.md) |
+| 6 | [tool-authorization](tool-authorization/README.md) — the injection containment gate | G, F | 7/7 | [Deep-dive 4](../interview/questions/00-deep-dives.md) |
+| 7 | [retrieval-chunking](retrieval-chunking/README.md) — chunking, cosine ranking, recall@k | D, E | 8/8 | [Deep-dive 2](../interview/questions/00-deep-dives.md) |
+| 8 | [eval-failure-taxonomy](eval-failure-taxonomy/README.md) — open/axial coding, saturation | E | 7/7 | [Deep-dive 3](../interview/questions/00-deep-dives.md) |
 
 **54/54 tests passing** at last full run (`python3 labs/run_tests.py`).
 

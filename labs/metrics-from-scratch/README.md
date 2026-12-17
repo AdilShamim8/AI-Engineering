@@ -4,7 +4,7 @@
 
 ## The problem
 
-"Compute precision and recall" sounds trivial until the zero-denominator follow-up, or the "why not accuracy?" probe, or the retrieval variant where the same mathematics governs whether your RAG's gold chunk survived ranking. This lab makes you implement the metrics, verify them against the [deep-dive 6 confusion matrix](../interview/questions/00-deep-dives.md), and extend them to `recall@k` / `precision@k` — the exact pair every RAG evaluation uses.
+"Compute precision and recall" sounds trivial until the zero-denominator follow-up, or the "why not accuracy?" probe, or the retrieval variant where the same mathematics governs whether your RAG's gold chunk survived ranking. This lab makes you implement the metrics, verify them against the [deep-dive 6 confusion matrix](../../interview/questions/00-deep-dives.md), and extend them to `recall@k` / `precision@k` — the exact pair every RAG evaluation uses.
 
 ## Input / output requirements
 

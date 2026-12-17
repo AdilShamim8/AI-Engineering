@@ -67,7 +67,7 @@ python3 labs/run_tests.py streaming-sse
 
 ## Interview follow-ups
 
-1. "Why is TTFT the metric, not total time?" (Perceived latency follows first paint of the answer — a 400ms first token with slow tail feels faster than 900ms all-at-once; deep-dive [5](../interview/questions/00-deep-dives.md).)
+1. "Why is TTFT the metric, not total time?" (Perceived latency follows first paint of the answer — a 400ms first token with slow tail feels faster than 900ms all-at-once; deep-dive [5](../../interview/questions/00-deep-dives.md).)
 2. "The stream dies mid-generation — what now?" (Partial text exists; blanket retry re-bills the whole answer. Resume is provider-dependent; the general answer is idempotent request keys and surfacing partials honestly.)
 3. "Where's the injection risk in a stream?" (Streamed text can contain the same payloads as any model output; filters run on the stream chunk-wise, which is why output guards must handle split payloads — the same cross-delta bug in reverse.)
 

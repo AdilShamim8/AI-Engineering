@@ -52,7 +52,7 @@ python3 labs/run_tests.py eval-failure-taxonomy
 
 ## Interview follow-ups
 
-1. "Now turn the taxonomy into evaluators." (One evaluator per persistent category, cheapest first — the mapping table in deep-dive [3](../interview/questions/00-deep-dives.md): deterministic where possible, judged only for what stays subjective.)
+1. "Now turn the taxonomy into evaluators." (One evaluator per persistent category, cheapest first — the mapping table in deep-dive [3](../../interview/questions/00-deep-dives.md): deterministic where possible, judged only for what stays subjective.)
 2. "When do you stop reading traces?" (Saturation: new sessions stop surfacing new categories — around ~100 diverse traces in the public methodology's practice.)
 3. "Who owns the labels?" (One internal domain expert — the label disputes *are* the product definition; outsourcing them breaks the feedback loop.)
 

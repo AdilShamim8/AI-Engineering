@@ -6,7 +6,7 @@
 
 Interviewers at every tier ask you to *implement* attention, not recite it. This lab builds the two primitives underneath every transformer: a **numerically stable softmax** and **one attention head** with the causal mask — from scratch, in pure Python, with tests that catch the exact bugs candidates actually write (overflow, wrong masking order, transposed matrices).
 
-You are given a small, fully worked numeric example (the same one as the [attention deep-dive](../interview/questions/00-deep-dives.md)), so every intermediate you compute is checkable by hand.
+You are given a small, fully worked numeric example (the same one as the [attention deep-dive](../../interview/questions/00-deep-dives.md)), so every intermediate you compute is checkable by hand.
 
 ## Input / output requirements
 

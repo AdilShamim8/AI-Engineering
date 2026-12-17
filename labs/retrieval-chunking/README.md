@@ -6,7 +6,7 @@
 
 "Build retrieval" in interviews usually means a whiteboard version: chunk a document, score chunks against a query, return the top k, and *measure whether the right chunk survived*. This lab builds that pipeline end-to-end with a **deterministic stand-in for embeddings** (bag-of-words + cosine) — so every score is hand-checkable and every ranking is reproducible, while the code shape is exactly what a real vector pipeline has: chunker → encoder → scorer → ranker → evaluator.
 
-The last step is the one that matters: `recall@k` turns "seems to retrieve well" into a number — and it's the same `recall@k` every RAG evaluation actually reports (see lab 2 and [deep-dive 3](../interview/questions/00-deep-dives.md)).
+The last step is the one that matters: `recall@k` turns "seems to retrieve well" into a number — and it's the same `recall@k` every RAG evaluation actually reports (see lab 2 and [deep-dive 3](../../interview/questions/00-deep-dives.md)).
 
 ## The fixture
 
@@ -57,9 +57,9 @@ python3 labs/run_tests.py retrieval-chunking
 
 ## Interview follow-ups
 
-1. "Bag-of-words fails for synonyms — what's the real-system fix?" (Dense embeddings: the *same pipeline* with a different `bag_of_words`; then hybrid BM25+dense because exact terms — part numbers, statute names — still beat dense on lexical queries; see the [RAG unit](../102_AI-Application-Development/03-RAG/README.md).)
+1. "Bag-of-words fails for synonyms — what's the real-system fix?" (Dense embeddings: the *same pipeline* with a different `bag_of_words`; then hybrid BM25+dense because exact terms — part numbers, statute names — still beat dense on lexical queries; see the [RAG unit](../../102_AI-Application-Development/03-RAG/README.md).)
 2. "Chunk size 10 words here — production?" (256–1k tokens with 10–15% overlap, structure-aware at boundaries; the *reason* is answer-atomicity, not a magic number.)
-3. "Your recall@5 is 0.92 but end answers still fail." (Presence ≠ use: rank and position still matter — deep-dive [10](../interview/questions/00-deep-dives.md); and generation may ignore context — deep-dive 3's groundedness category.)
+3. "Your recall@5 is 0.92 but end answers still fail." (Presence ≠ use: rank and position still matter — deep-dive [10](../../interview/questions/00-deep-dives.md); and generation may ignore context — deep-dive 3's groundedness category.)
 
 ## Complexity & Trade-offs
 
