@@ -329,3 +329,70 @@ Profile any endpoint you own (or reason one through on paper): write the latency
 - Kwon et al., "Efficient Memory Management for LLM Serving with PagedAttention" (vLLM), 2023 — the batching/memory-throughput machinery behind the levers.
 - Leviathan et al., "Fast Inference via Speculative Decoding", 2023.
 - Provider docs on prompt/prefix caching (OpenAI, Anthropic, Google — each documents cache pricing and hit requirements); this repo's [inference serving topic](01-theory.md) and [104's serving notes](../../104_LLMOps/2.%20Deployment/README.md).
+
+
+
+---
+
+## 6. Your ticket router misclassifies urgent tickets. Given this confusion matrix, compute precision and recall — then tell me which one your fix should improve, and why.
+
+**Competency:** B — ML foundations · **Difficulty:** entry gate — asked to every level, failed by many mid-levels · **Prerequisites:** none; [102's fundamentals](../../102_AI-Application-Development/README.md)
+
+### First-principles intuition
+
+A classifier makes two kinds of mistakes — false positives (flagged wrongly) and false negatives (missed) — and every metric is just a ratio over the confusion matrix. **Precision** answers "when I fire, how often am I right?" (cost of false alarms). **Recall** answers "of everything I should catch, how much do I catch?" (cost of misses). Which to optimize is not a math question — it's a *cost-of-error* question that comes from the product, not the model.
+
+### The 60-second interview answer
+
+"From the matrix: precision is true positives over everything predicted positive — of the tickets I escalated as urgent, the fraction that actually were. Recall is true positives over everything actually urgent — the fraction of urgent tickets I caught. F1 is their harmonic mean, which punishes lopsidedness: 0.9 and 0.1 gives F1 ≈ 0.18, not the 0.5 an average would suggest. For an urgent-ticket router, the cost asymmetry is what matters: a missed urgent ticket can breach an SLA and lose a customer; a false alarm costs a triage agent 20 seconds to down-rank. So I'd optimize recall first — threshold the classifier lower, escalate more — and measure the operational cost of the extra false alarms before tuning back. The general rule: choose the metric whose bad case you can least afford, and always report the pair, never one number alone."
+
+### Worked example — the matrix, computed by hand
+
+Confusion matrix for "urgent" (positive class) over 500 tickets:
+
+| | Predicted urgent | Predicted normal |
+|---|---|---|
+| **Actually urgent** | 60 (TP) | 40 (FN) |
+| **Actually normal** | 30 (FP) | 370 (TN) |
+
+```
+Precision = TP / (TP+FP)        = 60 / 90        = 0.667  → 1 in 3 escalations is a false alarm
+Recall    = TP / (TP+FN)        = 60 / 100       = 0.60   → 40% of urgent tickets slip through
+F1        = 2PR/(P+R)           = 2(0.667×0.60)/(1.267) ≈ 0.632
+Accuracy  = (TP+TN)/N           = 430/500        = 0.86  → looks fine while failing the actual job
+```
+
+The punchline lives in that last line: **accuracy 86%** on a task where the class is 20% of data means "always say normal" scores 80% by doing nothing. The interviewer's follow-up is nearly always "why not accuracy?" — and the answer is class imbalance plus asymmetric costs.
+
+### Common incorrect answers
+
+- **Reporting accuracy as the headline** on imbalanced data (the 80%-by-doing-nothing trap above).
+- **"Maximize both"** — they trade off along a threshold curve; the answer is a *chosen operating point*, justified by costs.
+- **Swapping the denominators** — precision's denominator is *predicted* positives (a column), recall's is *actual* positives (a row). Mixing them up inverts the story.
+- **"F1 is the average of P and R"** — arithmetic mean; F1 is harmonic and collapses under imbalance (0.9/0.1 → 0.18).
+
+### Trade-offs to raise unprompted
+
+- **Threshold as a product decision:** lowering the urgent-threshold raises recall (catch more) at precision's cost (more noise for agents); plot P/R across thresholds and pick with the ops team, not in a notebook.
+- **Where the pair matters in AI engineering:** retrieval (recall@k = did the gold chunk survive; precision@k = is the context clean), hallucination detection (a detector with 0.99 precision but 0.2 recall finds *some* fabrications and misses most), judge validation (TPR/TNR — the same mathematics, [deep-dive 3](00-deep-dives.md)).
+- **Class imbalance changes the baseline:** report the majority-class baseline next to every number, or metrics flatter noise.
+
+### Follow-up questions to expect
+
+1. "When is F1 the wrong summary?" (When the two error costs differ hugely — use the pair, or a cost-weighted metric.)
+2. "Macro vs. micro F1 across many classes?" (Micro pools all decisions — dominated by frequent classes; macro averages per class — punished by rare ones. Router with rare-but-critical classes → macro.)
+3. "How do you raise recall *without* flooding the queue?" (Better features/model first; then routing low-confidence to humans — a confidence-band triage, not a blanket threshold.)
+
+### Exercise
+
+Implement `precision`, `recall`, `f1` from a confusion matrix without libraries, then verify against `sklearn.metrics` — in the [metrics lab](../../labs/metrics-from-scratch/README.md). Then flip the exercise: your ticket system catches 99% of urgent tickets at 0.15 precision — 65 false alarms per day per agent. Compute what precision the human-in-the-loop tier can absorb and derive the threshold from it.
+
+### Scoring criteria
+
+- **3:** both metrics correctly from the matrix, F1 harmonic not arithmetic, and the accuracy trap named.
+- **4:** picks the operating point from *costs*, cites a second place in the AI stack where the same pair governs (retrieval or judge validation), and handles the follow-up on class-weighted summaries.
+
+### References
+
+- scikit-learn classification metrics documentation — the definitions and a worked confusion-matrix reference (scikit-learn.org/stable/modules/model_evaluation.html).
+- This repository's [evaluation fundamentals](../../105_AI-Evaluation/01-evaluation-fundamentals.md) and [102 curriculum](../../102_AI-Application-Development/README.md).
