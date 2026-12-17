@@ -457,3 +457,62 @@ Take a real workflow you know (expense approval, release-notes generation, anyth
 - "ReAct: Synergizing Reasoning and Acting in Language Models", Yao et al., 2022 — the canonical agent loop, and its own limitations.
 - Anthropic engineering, "Building effective agents" (workflow vs. agent patterns), 2024.
 - This repository's [planning & reasoning unit](../../103_Agentic%20AI/01-Planning%20&%20Reasoning/README.md) and [agent evaluation topics](01-theory.md).
+
+
+
+---
+
+## 8. Your classifier scores 99% offline and 62% in production. Before blaming the model, what did you check?
+
+**Competency:** B — ML foundations · **Difficulty:** mid; a genuine senior tell when answered structurally · **Prerequisites:** train/validation/test discipline, [102's fine-tuning unit](../../102_AI-Application-Development/05-Fine-Tuning/README.md)
+
+### First-principles intuition
+
+The offline number measures *your pipeline on your split*; production measures *the pipeline on reality*. A gap that large is almost never model capacity — it's one of four rot points: **leakage** (offline score is a lie — some feature or duplication lets the model peek at the answer), **shift** (production data differs from training data in features, labels, or their relationship), **protocol mismatch** (train-time information production won't have: timing, featurization order, cleaned inputs), or **objective mismatch** (you optimized a proxy metric nobody cares about). The diagnostic habit is: distrust the offline number first, then the distribution, then the model.
+
+### The 60-second interview answer
+
+"Before touching the model, I'd hunt leakage in that 99: three checks catch most cases. Duplicates or near-duplicates spanning the split — same ticket in train and test — inflates everything. Features that are *answers in disguise*: `time_to_resolution` in a ticket-urgency model, `total_refund_amount` in a fraud model at decision time. And preprocessing fit on the full dataset before splitting — scaler or imputer or feature selection seeing test rows — which quietly optimizes for data it shouldn't see. Then, if offline is honest, I compare distributions: feature drift (a new product line, a new locale), label drift (the definition of urgent changed), and concept drift (same features, different relationship). A 37-point drop with honest splits usually has a protocol mismatch too: production sees raw text with typos and emojis while training saw cleaned rows, or the model is fed features that arrive only *after* the label in real time. The order matters: leakage invalidates the offline score, shift invalidates the *transfer* — they need different fixes."
+
+### Worked example — three classic leaks, one line each
+
+| The leak | Why the offline score lies | The fix |
+|---|---|---|
+| `days_open` included in an *urgency-at-intake* classifier | Urgent tickets get processed fast — days_open at scoring time already encodes the label future | Drop any feature that exists only after the decision point; audit with "could I know this at prediction time?" |
+| Random split on a corpus where the same user's tickets land in both halves | The model memorizes *users*, not the task; near-duplicate rows make test a re-run of train | Split by user/document (group split), dedupe by content hash first |
+| TF-IDF vocabulary + scaler fit on all rows *then* split | Test-set statistics leaked into the transform | fit on train only — `fit_transform` on train, `transform` on test; pipelines make this automatic |
+
+The second leak is the sneakiest in AI work: **chunked documents split randomly** — overlapping chunks from one document in train and test — make RAG retrievers and classifiers look brilliant offline and collapse in production. Split at the *source* (document, user, session), not the *row*.
+
+### Common incorrect answers
+
+- **"The model overfit — get more data"** — may be true but is the *last* hypothesis; the three leak checks cost minutes and catch the common causes.
+- **"Production has different data so we'll retrain monthly"** — treats shift with cadence instead of diagnosis; you still need to know *which* kind of shift (feature/label/concept) because the fixes differ.
+- **Checking only accuracy** — a class-balance change in production (urgent rate 20% → 5%) *lowers* accuracy even when the model is unchanged; compare confusion matrices and per-class rates, not one scalar.
+- **"We need a bigger model"** — capacity can't fix leakage or shift; it can hide leakage longer.
+
+### Trade-offs to raise unprompted
+
+- **Time-based splits beat random splits** for anything that lives in time (tickets, transactions, logs): split by date so the model is always tested on the future — the [evaluation datasets note](../../105_AI-Evaluation/06-evaluation-datasets.md) applies the same logic to LLM evals.
+- **Leakage checks cost a meeting, not a quarter:** a "feature time-travel review" — every feature with its availability timestamp — belongs in the design review, before the first 99% ever appears.
+- **The same mathematics governs LLM evals:** eval answers contaminated in pretraining data, paraphrase-duplicate eval questions, and golden sets sampled from the training traffic *distribution* are the LLM twins of these leaks.
+
+### Follow-up questions to expect
+
+1. "How do you detect leakage once training is done?" (Feature importance audit — a single feature with outsized importance that makes no domain sense; ablation — drop it and watch the score; per-feature correlation with the label *within* time-slices.)
+2. "What's the split protocol you'd enforce for this ticket system?" (Split by user, then by time; hold out the final two weeks untouched; report per-class metrics on the time-slice.)
+3. "Your production data drifted — do you retrain or re-split?" (Measure the drift first: if feature drift only, recalibrate thresholds; if label or concept drift, collect and label fresh production rows and retrain on a new time-split.)
+
+### Exercise
+
+In the [leakage lab](../../labs/train-test-leakage/README.md), a 99%-offline/62%-production scenario is reproduced in miniature: find all three leaks, fix the split protocol, and watch the honest score land near the production number. Then write the one-paragraph postmortem you'd send the PM — a skill worth more than the code.
+
+### Scoring criteria
+
+- **3:** names leakage, split-protocol leaks, and shift types; gives the "could I know this at prediction time?" audit.
+- **4:** orders the hypotheses (score → distribution → protocol → model), the group/time-split rule, and connects to the LLM-eval twins with the time-split discipline.
+
+### References
+
+- scikit-learn's cross-validation and pipeline docs — the group/time split mechanics; Kaufman et al., "Leakage in data mining" (2012) is the classic formulation.
+- This repository's [evaluation dataset engineering](../../105_AI-Evaluation/06-evaluation-datasets.md) (contamination and splits for LLM evals) and [102's fine-tuning unit](../../102_AI-Application-Development/05-Fine-Tuning/README.md).
