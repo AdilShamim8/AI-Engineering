@@ -2,6 +2,8 @@
 
 # 🚀 LLMOps — Large Language Model Operations
 
+> **From theory to practice:** read this section → implement the [retry wrapper](../labs/retry-resilience/README.md) and the [SSE stream parser](../labs/streaming-sse/README.md) → answer the [production drills](../interview/questions/02-coding.md) → run [mock round 3 (Python & practical coding)](../interview/11-mock-interviews.md).
+
 ### *A Complete First-Principles Masterclass for Production AI Systems*
 
 > *Verified & Updated: September 16, 2026.*
