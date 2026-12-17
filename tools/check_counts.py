@@ -22,6 +22,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD_ARTIFACTS = {".nojekyll", "index.html", "tools/site/part1.html",
                    "tools/site/part2.html", "tools/site/part3.html",
                    "tools/site/part4.html", "tools/site/part5.html"}
+# The site indexes exactly these extensions (mirrors tools/build_site.py's
+# walk) plus the LICENSE file; "indexed files" must mean the same thing here.
+INDEXED_EXTS = (".md", ".py", ".json", ".txt")
+EXTRA_INDEXED = {"LICENSE"}
 
 BANKS = ["interview/questions/01-theory.md",
          "interview/questions/02-coding.md",
@@ -44,7 +48,9 @@ def main():
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT,
                              capture_output=True, text=True).stdout
     tracked_files = [f for f in tracked.split("\0") if f]
-    content_files = [f for f in tracked_files if f not in BUILD_ARTIFACTS]
+    content_files = [f for f in tracked_files
+                     if f not in BUILD_ARTIFACTS
+                     and (f.endswith(INDEXED_EXTS) or f in EXTRA_INDEXED)]
 
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     m = re.search(r"FILE_INDEX\s*=\s*(\[.*?\]);", idx, re.S)
