@@ -571,3 +571,72 @@ Take your strongest project and write the five-part arc in ≤250 words, with on
 
 - This repository's [project deep-dive bank](03-project-deep-dive.md) — the full probe set this deep-dive compresses; [get-hired guide](../03-get-hired.md) for the evidence-based framing.
 - "Ten Lessons from Fine-Tuning LLMs" style engineering retrospectives — the genre of honest failure write-ups worth imitating.
+
+
+
+---
+
+## 10. "Just put it all in the context window — it fits now." What are the failure modes of a 200k-token context, and how do you design around them?
+
+**Competency:** C + D — LLM behavior and context engineering · **Difficulty:** mid; the follow-up to every long-context brag · **Prerequisites:** [context engineering notes](../../101_LLM-Literacy/03-Context%20Engineering/README.md)
+
+### First-principles intuition
+
+"Fits" is a *memory* statement, not a *performance* statement. Long contexts degrade in three distinct ways: **position-dependent attention** (models attend best at the beginning and end of context, weaker in the middle — the "lost in the middle" effect), **interference** (as irrelevant material accumulates, retrieval of the needle that matters gets noisier — more context is not more information), and **economics** (you pay per token, prefill time scales with length, and decode slows as attention spans more positions). So the design question is never "does it fit?" but "**what is the smallest, best-ordered context that answers this request?**"
+
+### The 60-second interview answer
+
+"A 200k window is a budget, not a target. Three failure modes: first, position effects — models read long contexts with U-shaped attention, so critical facts in the middle get missed at rates that surprise people; instructions at the top and bottom are the ones obeyed. Second, interference — stuffing 40 retrieved chunks when 6 are relevant makes the *relevant* six harder to use; the model doesn't ignore junk, it negotiates with it. Third, economics — prefill cost and TTFT scale with prompt length, and every token stays in cache paying rent. So I'd design for it: retrieval quality over quantity (top-5 with reranking beats top-30 raw), order the best hits first and last, keep the system prompt and instructions at the boundary positions, compress aggressively — summarize stale turns instead of carrying them — and validate with a needle test plus a real task eval, because synthetic needle scores don't guarantee task performance. And if a corpus genuinely needs 200k tokens of context per request, that's usually a signal the retrieval layer is missing, not that the window should be full."
+
+### Worked example — the same question at three context budgets
+
+Customer asks: "what's our refund policy for damaged items bought during a sale?" The corpus has 200 policy pages. Three designs:
+
+| Design | Context | Result |
+|---|---|---|
+| Stuff-everything | 200 pages ≈ 180k tokens | Slow (long prefill), expensive, and the one paragraph that matters sits at position 90k — the middle-effect zone; model hedges ("it depends on the sale terms") |
+| Top-30 retrieved chunks | 30 chunks ≈ 12k tokens | Better, but 22 chunks are irrelevant (other sale types) — interference; answer correct but quotes two conflicting clauses as equally valid |
+| Hybrid + rerank, top-5, best-first ordering | 5 chunks ≈ 2k tokens | Correct clause cited, and because the refund-exception chunk is placed last (recency position), the model applies the exception rule instead of hedging |
+
+The third design is *cheaper, faster, and better* — the lesson every long-context interview answer should land on: **the window's size is a ceiling for safety, not a quota to spend.**
+
+### Common incorrect answers
+
+- **"Long context kills RAG"** — as a design stance, this fails the economics and interference tests above; as a *claim*, needle benchmarks don't transfer to task quality. RAG and long context compose.
+- **"More context can't hurt"** — every added token competes for attention and money; "can't hurt" is exactly the superstition the question is probing.
+- **"Lost in the middle was fixed in newer models"** — reduced, not abolished, and *task*-specific degradation persists even when needle tests look clean; the honest answer validates on your own workload.
+- **Reciting window sizes per provider** — trivia; the question is about design under the constraint, not memorizing spec sheets.
+
+### Trade-offs to raise unprompted
+
+- **Compression vs. fidelity:** summarizing older turns saves budget but loses verbatim facts the user may reference ("as I *said*, in *those exact words*…"); keep recent turns raw, compress distant ones.
+- **Ordering as a free lever:** with equal retrieval quality, placing the best evidence at the edges measurably improves use of it — no extra cost.
+- **Cache-friendliness:** a long stable prefix that changes weekly (a giant policy dump) busts prompt caching every update; chunk-granular cache keys keep hits alive.
+- **KV-cache memory:** serving long contexts multiplies KV memory per active request (deep-dive [5](00-deep-dives.md)'s arithmetic) — a throughput cost, not just a cost-per-call.
+
+### Follow-up questions to expect
+
+1. "How would you measure lost-in-the-middle on *your* workload?" (Plant known facts at controlled depths in real documents; measure recall of each at different positions; repeat across paraphrases — position curves, not needle folklore.)
+2. "When *is* full-context stuffing right?" (Documents smaller than ~30k where the answer needs holistic synthesis — whole-contract review, small-codebase questions — and the economics are acceptable; then chunking would *hurt*.)
+3. "How does this change with reasoning models?" (Reasoning tokens add to the bill and dwell in context too; budgets tighten, compression matters more, and retrieval precision matters *more*, not less.)
+
+### Exercise
+
+Design the context budget for a real feature you know: list every source (system prompt, tool schemas, retrieved docs, history, scratchpad) with token estimates, then cut to ≤50% by compression rules you write. Test your rules by hand on 10 real inputs in the [context-budgeter lab](../../labs/README.md) pattern — the discipline is the deliverable.
+
+### Scoring criteria
+
+- **3:** names position effects, interference, and cost with at least one concrete mitigation each.
+- **4:** the budget-not-quota framing, ordering-as-a-lever with the worked example, cache/economics interplay, and honest "reduced, not abolished" calibration on newer models.
+
+### References
+
+- Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", 2023 — the position-effect evidence; later work (2024–2025) shows reduction in newer models, cited in the [theory bank](01-theory.md).
+- Kamradt, "Needle in a Haystack" stress tests — the synthetic probe *and* its limits as a task-quality predictor.
+- This repository's [context engineering unit](../../101_LLM-Literacy/03-Context%20Engineering/README.md) and [context topics in the theory bank](01-theory.md).
+
+---
+
+## After the ten
+
+Worked through all ten? You now hold the strongest-version answers to the questions that decide most loops. Next: close the loop with the [foundation diagnostic](../10-foundation-diagnostic.md) to find which competency your *other* questions live in, then the [mock interviews](../11-mock-interviews.md) to run these answers under time pressure. A deep-dive answer you can't deliver in 90 seconds out loud is a deep-dive you haven't finished.
