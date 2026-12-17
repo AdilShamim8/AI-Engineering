@@ -1,6 +1,6 @@
 # AI Engineer Roadmaps (2026)
 
-Two complete roadmaps for becoming an AI engineer — a **full in-depth roadmap** that covers 100% of the craft, and an **accelerated 100-day roadmap** that covers the ~80% you need to land your first job — plus a **complete interview preparation track** with the 100 most-asked GenAI/AI-engineer interview questions, every one answered in full.
+Two complete roadmaps for becoming an AI engineer — a **full in-depth roadmap** that covers 100% of the craft, and an **accelerated 100-day roadmap** that covers the ~80% you need to land your first job — plus a **complete interview preparation track** with the 100 most-asked GenAI/AI-engineer interview questions, every one answered in full. Interview on a deadline? The [30-day interview roadmap](interview-30-day.md) sequences the same material into a focused six-week crunch, pairing each day with labs, banks, and mock rounds.
 
 > **Source attribution:** the roadmap structure, levels, modules, session counts, interview/on-the-job weights, and the 100 interview questions in this section are adapted verbatim from the [CampusX AI Engineering Roadmap 2026](https://ai-engineer-roadmap-2026.vercel.app/) (© 2026 CampusX, retrieved October 17, 2026). This repository is not affiliated with CampusX. Every *Free learning resources* section is independently curated from free worldwide alternatives — no CampusX courses or paid referrals are included anywhere in this section.
 
