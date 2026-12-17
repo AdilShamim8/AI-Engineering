@@ -516,3 +516,58 @@ In the [leakage lab](../../labs/train-test-leakage/README.md), a 99%-offline/62%
 
 - scikit-learn's cross-validation and pipeline docs — the group/time split mechanics; Kaufman et al., "Leakage in data mining" (2012) is the classic formulation.
 - This repository's [evaluation dataset engineering](../../105_AI-Evaluation/06-evaluation-datasets.md) (contamination and splits for LLM evals) and [102's fine-tuning unit](../../102_AI-Application-Development/05-Fine-Tuning/README.md).
+
+
+
+---
+
+## 9. Walk me through a technical project you built. (The interviewer will push on the hardest decision and the biggest failure.)
+
+**Competency:** H — Interview communication (backed by D/E evidence) · **Difficulty:** universal — every loop has this round · **Prerequisites:** one real project, honestly known; [deep-dive probes](03-project-deep-dive.md)
+
+### First-principles intuition
+
+The project round is not a tour of features; it's a **reasoning audit**. Interviewers sample your project for evidence of how you make decisions, what you do when things break, and whether your claims survive contact with "why?" three levels deep. The structure that works mirrors engineering reality — problem → constraints → decisions → evidence → failures — because it lets the interviewer *find* the decision points instead of mining for them. A feature tour hides the exact signal they're scoring.
+
+### The 60-second interview answer (the arc, condensed)
+
+"'We needed X; the constraint was Y; I chose Z over the alternatives because of evidence W; it measured V; the biggest surprise was U; here's what I'd do differently.' Concretely: our team's support docs got 2,000 questions a week that agents answered by hand — the goal was a first-pass draft with citations, not a chatbot. Constraints: on-prem corpus, 400ms budget for retrieval, and answers that a compliance reviewer could verify — so citations were a requirement, not a nicety. I chose hybrid BM25+dense over pure dense because our eval showed dense alone missed exact part numbers and statute names — 12% of failures. The suite I built: recall@5 on 150 labeled questions, a claim-to-citation entailment check, and a sampled-judge loop calibrated to two labelers' calls. It shipped at 88% grounded-answer rate and 240ms median retrieval. Biggest surprise: the top remaining failure wasn't retrieval — it was stale content after policy updates, which is an ingestion problem, not a model problem, and it's why I now think freshness monitoring belongs in every RAG design review."
+
+### The five-part arc, with what each part proves
+
+| Arc beat | What the interviewer hears | What it proves |
+|---|---|---|
+| Problem + why it mattered (30s) | Business framing, not tech framing | You build for a reason |
+| Constraints before solution | The honest boundaries you worked in | You know design ≠ preference |
+| One decision defended against named alternatives | The trade-off conversation you invite | Judgment (the real target) |
+| Numbers, measured how | Evidence discipline | Your claims are checkable |
+| Biggest failure + what changed | A learning loop | You're safe to give production systems to |
+
+### Common incorrect answers
+
+- **The feature tour:** "and then it also does… and then it also…" — ten features, zero decisions, and the interviewer starts inventing hard questions out of boredom.
+- **"We" everywhere** — when pressed "what did *you* decide?", "we" sounds like you don't know. Say "we chose X; I drove the eval and pushed for hybrid retrieval because…".
+- **Claims without a number:** "it worked well" invites the killer follow-up "how do you know?" — every strong claim carries a metric and its measurement method.
+- **The failure dodge:** "nothing major went wrong" reads as either dishonesty or a project too small to matter — pick a real failure you understood and fixed; that's the credit you think it is.
+- **The stack recitation:** "built with LangChain and Pinecone" answers "what tools"; the round is asking "what decisions."
+
+### Follow-up questions to expect (and how they escalate)
+
+1. "Why hybrid over just reranking dense results?" — needs the *evidence* (the 12% part-number failure slice), not the fashion.
+2. "What breaks at 100× traffic?" — capacity reasoning: retrieval index sharding, cache strategy, queueing at p99 (deep-dive [5](00-deep-dives.md)).
+3. "How would you change it with today's models?" — currency check: honest deltas, not "probably fine."
+4. "What did you personally get wrong at first?" — the trust probe; a specific, owned, corrected error is the strong answer.
+
+### Exercise
+
+Take your strongest project and write the five-part arc in ≤250 words, with one number per claim. Then hand it to a friend with only this instruction: "push 'why?' three times on any sentence that sounds confident." Every place they stump you is a gap in your *understanding of your own project* — fix the gap, not the wording. The [deep-dive probes file](03-project-deep-dive.md) is the full question list to rehearse against.
+
+### Scoring criteria
+
+- **3:** complete arc with one defended decision and one measured number, delivered inside two minutes.
+- **4:** the failure beat lands as a learning that visibly changed the design; every follow-up gets evidence, not adjectives; first-person ownership throughout.
+
+### References
+
+- This repository's [project deep-dive bank](03-project-deep-dive.md) — the full probe set this deep-dive compresses; [get-hired guide](../03-get-hired.md) for the evidence-based framing.
+- "Ten Lessons from Fine-Tuning LLMs" style engineering retrospectives — the genre of honest failure write-ups worth imitating.
