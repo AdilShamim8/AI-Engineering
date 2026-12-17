@@ -6,6 +6,8 @@
 
 > *Verified & Updated: September 16, 2026.*
 
+> **From theory to practice:** read this section → build the [retrieval pipeline](../labs/retrieval-chunking/README.md) in code → answer the [RAG and retrieval questions](../interview/questions/01-theory.md) closed-book → defend a design in the [support-assistant case study](../interview/12-case-study-support-assistant.md) → run [mock round 4 (AI application engineering)](../interview/11-mock-interviews.md).
+
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Edition](https://img.shields.io/badge/Edition-September_16,_2026-blue.svg)](#-learning-modules)
