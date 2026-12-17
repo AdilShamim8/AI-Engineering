@@ -8,6 +8,8 @@
 
 *Interview note:* the [evaluation questions in the theory bank](../interview/questions/01-theory.md) — including the LLM-as-a-judge depth topic — rehearse this section's material in interview form.
 
+*Practice chain:* read this section → categorize real failures in the [eval-failure-taxonomy lab](../labs/eval-failure-taxonomy/README.md) → implement metrics from scratch in the [metrics lab](../labs/metrics-from-scratch/README.md) → answer the [evaluation bank questions](../interview/questions/01-theory.md) closed-book → run [mock round 6 (evaluation & debugging)](../interview/11-mock-interviews.md).
+
 ## Why this section exists
 
 Evaluation is the discipline that separates AI *demos* from AI *systems*. The [full roadmap](../roadmap/full-roadmap/level-07-llm-evaluations.md) rates LLM evaluations at **10/10 for on-the-job importance** — "without evals, every change is a guess" — and at 8/10 for interviews, where *"How would you know your system works?"* is increasingly the decisive question. Yet most learning material treats evaluation as an afterthought: a metric name here, a tool logo there. This section gives the topic a dedicated home.
