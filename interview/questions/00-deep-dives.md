@@ -265,3 +265,67 @@ Take the [multi-agent orchestration patterns note](../../103_Agentic%20AI/04-Mul
 - OWASP GenAI Security Project — "LLM01: Prompt Injection" and the "RAG/agent" mitigation notes, genai.owasp.org.
 - Perez & Ribeiro, "Ignore Previous Prompt: Attack Analysis" (LLM agent attacks), 2022; Greshake et al., indirect injection in browsed content, 2023.
 - Anthropic, "Prompt Injection Defense" engineering posts; this repo's [injection defense note](../../106_AI-Security-Safety/02-prompt-injection-defense.md) and the [injection depth topic](01-theory.md).
+
+
+
+---
+
+## 5. Your generation endpoint is too slow. What's in your mental model of where time goes, and which lever do you pull first?
+
+**Competency:** F — Production engineering · **Difficulty:** mid–high; separates demo-builders from operators · **Prerequisites:** TTFT vs. inter-token latency, [inference serving topic](01-theory.md)
+
+### First-principles intuition
+
+An LLM request has two cost phases with **different bottlenecks**: *prefill* — processing your prompt once, compute-bound, dominates time-to-first-token (TTFT); and *decode* — emitting tokens one at a time, memory-bandwidth-bound (each step streams the model's weights and KV cache past the GPU even to produce one token), dominates inter-token latency and total time. Because decode is bandwidth-bound, the highest-leverage fixes are ones that **move fewer bytes per token**: caching (KV/prefix, semantic), shorter contexts, and batching that reuses each weight-read across many requests.
+
+### The 60-second interview answer
+
+"First I split the latency: TTFT versus time-per-token after that, measured at p50 and p99 — they have different bottlenecks. TTFT is prefill: prompt length times compute, plus queue wait. So I cut the prompt — prune retrieved context, move volatile fields out of the cached prefix — and enable prompt caching so the stable prefix's KV is computed once. Time-per-token is decode: memory-bandwidth-bound, so the levers are shrinking what streams per token — smaller model or quantized weights, shorter context so the KV cache is smaller, GQA models whose cache is a fraction of the size. At the traffic level, continuous batching raises utilization so queueing stops dominating p99. Then structure: streaming makes 400ms-first-token *feel* fast even when total time is unchanged, and if the product allows, a router sends easy requests to a small fast model. I'd pull them in order: measure, cut the prompt, cache the prefix, right-size the model, batch, stream — because each is cheaper than rearchitecting."
+
+### Worked example — a latency budget, worked
+
+A 60M-parameter-visibility detail is unneeded; take a concrete shape: prompt 8,000 tokens, output 500, fast-model class. Rough anatomy of one request on a mid-tier GPU (illustrative magnitudes, not benchmark claims):
+
+| Phase | Driver | Typical scale | First lever |
+|---|---|---|---|
+| Network RTT | geography | 50–200ms | provider region near users |
+| Queue wait | other tenants | 0–1000ms+ at p99 | continuous batching, shed load |
+| Prefill (TTFT) | 8k prompt tokens, compute | hundreds of ms | **prefix caching** (system prompt + few-shot = 7k of those tokens, cached) |
+| Decode 500 tokens | bandwidth, KV size | 10–30ms/token | smaller KV (GQA), quantized weights, fewer output tokens |
+| Frontend render | SSE handling | 5–50ms | don't buffer streams server-side |
+
+With the 7k-token prefix cached, TTFT drops to prefill-of-1k-plus-lookup; with a hard `max_tokens=300` and tighter output instructions, decode time falls 40%; streaming then hides most of what remains. **Three config-level changes before anyone touches model choice.**
+
+### Common incorrect answers
+
+- **"Add more GPUs"** — often the wrong first answer: if decode is bandwidth-bound, utilization was likely low, not capacity-starved; batching first, hardware second.
+- **"Distillation will fix it"** — a real lever, but weeks of work and a retraining risk; not the first pull.
+- **Confusing TTFT with total latency** — "it feels slow" is usually TTFT (the user stares at nothing); optimizing total time by shrinking output often makes perceived latency *worse* if streaming broke.
+- **"Latency = the model's fault"** — queue wait is usually the p99 villain; per-request model time is often stable.
+
+### Trade-offs to raise unprompted
+
+- **Context length vs. decode speed:** every retrieved chunk in context slows *every* generated token; retrieval precision is a latency feature.
+- **Prompt caching discipline:** a timestamp or tenant ID at position 50 kills the whole cache; cache-friendly prompt architecture (stable prefix first) is free money.
+- **Quantization:** int8/int4 weights speed decode by streaming fewer bytes, with a task-specific quality cost that *your* eval set must clear.
+
+### Follow-up questions to expect
+
+1. "What's the KV cache's memory size for a 32-layer, 8-head, 128-dim model at 4k context, fp16?" (2 × layers × kv_heads × head_dim × tokens × bytes ≈ 2×32×8×128×4096×2 ≈ 512MB per sequence, before batching — why memory, not compute, caps serving.)
+2. "When does speculative decoding help?" (Verify multiple cheap-draft tokens per target forward pass — helps when a small draft agrees often: code, extraction, greedy-ish tasks; helps little at high temperature.)
+3. "How do you keep p99 sane under a burst?" (Admission control + queue with deadline, load-shed to a fallback or async path — protect the SLA, don't accept-and-stall.)
+
+### Exercise
+
+Profile any endpoint you own (or reason one through on paper): write the latency budget table above with your real numbers, then rank the levers by (impact × cheapness). Implement the top two in the [retry/budget labs](../../labs/README.md) style — a context budgeter and a prefix-cache-friendly prompt layout — and measure before/after.
+
+### Scoring criteria
+
+- **3:** correct two-phase model with the right bottleneck each (compute vs. bandwidth), TTFT vs inter-token distinction, and 3+ concrete levers in the right order.
+- **4:** adds the worked budget with orders of magnitude, the KV-size arithmetic, and the p99-is-queueing insight with an admission-control answer.
+
+### References
+
+- Kwon et al., "Efficient Memory Management for LLM Serving with PagedAttention" (vLLM), 2023 — the batching/memory-throughput machinery behind the levers.
+- Leviathan et al., "Fast Inference via Speculative Decoding", 2023.
+- Provider docs on prompt/prefix caching (OpenAI, Anthropic, Google — each documents cache pricing and hit requirements); this repo's [inference serving topic](01-theory.md) and [104's serving notes](../../104_LLMOps/2.%20Deployment/README.md).
