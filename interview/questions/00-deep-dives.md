@@ -137,3 +137,67 @@ Write down three production failures: (a) model invents a refund policy number, 
 - Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Models", 2020 — the original RAG framing (knowledge in context).
 - Hu et al., "LoRA", 2021 — the parameter-efficient fine-tuning that made behavior-training cheap.
 - This repository's [decision note](../../102_AI-Application-Development/05-Fine-Tuning/9.%20Fine-Tuning%20vs%20RAG%20vs%20Prompt%20Engineering.md) and [RAG unit](../../102_AI-Application-Development/03-RAG/README.md).
+
+
+
+---
+
+## 3. Your RAG app gives bad answers. Design the evaluation. Where do you start, and how do you know your judge is trustworthy?
+
+**Competency:** E — AI evaluation · **Difficulty:** high — this question separates seniors from mid-levels · **Prerequisites:** [105's fundamentals](../../105_AI-Evaluation/01-evaluation-fundamentals.md)
+
+### First-principles intuition
+
+Evaluation is measurement engineering: you cannot improve what you haven't *categorized*. The trap is starting from tooling ("which eval framework?"). The workflow that works — the one the public evals methodology (Shankar & Husain) teaches — runs in strict order: **look at failures first, categorize them, count them, then build evaluators only for failures that persist.** And an evaluator is itself a measurement instrument — it needs validation against ground truth before its numbers mean anything.
+
+### The 60-second interview answer
+
+"Before writing any evaluator, I read 30–50 real failure traces and annotate each with what went wrong — open coding. Patterns emerge: retrieval missed the passage, the right passage came but the generation ignored it, the answer was stale, the tone was wrong, the question was unanswerable. I group those into a taxonomy, count them, and now I know what to even test. Then I assemble a repeatable eval set — 100+ examples sampled from real traffic, stratified by failure category. Deterministic checks first: did the cited chunk actually contain the claim, is the JSON valid, did retrieval recall@k include the gold passage. Only for subjective failures do I add an LLM judge — and I validate it against ~100 human labels: true-positive rate (does it catch real failures?) and true-negative rate (does it avoid false alarms?). A judge below ~80% agreement with humans gets its rubric fixed or doesn't ship. Then everything runs as a regression suite on every prompt or model change, and a sampled slice runs on production traffic to catch drift."
+
+### Worked example — turning 40 traces into a test suite
+
+Reading 40 sampled failure traces of a support RAG app: 17 were **retrieval misses** (gold passage not in top-5), 9 were **groundedness failures** (passage retrieved, answer invented beyond it), 6 were **stale-content** (policy changed, index lagged), 5 were **unanswerable questions answered anyway**, 3 were **format** (bullet structure broke). That taxonomy dictates the suite, in cost order:
+
+| Failure (count) | Evaluator | Cost | Runs on |
+|---|---|---|---|
+| Retrieval miss (17) | recall@k against a gold-passage set | free (deterministic) | every commit |
+| Groundedness (9) | claim→citation entailment check, LLM-judged, binary pass/fail | judged | every commit |
+| Stale content (6) | freshness monitor: index age vs. source timestamps | free | cron |
+| Unanswerable (5) | refusal test on a curated unanswerable set | free | every commit |
+| Format (3) | JSON-schema assertion | free | every commit |
+
+Numbers → priorities → the cheapest possible evaluator per failure. That table *is* the interview answer.
+
+### Common incorrect answers
+
+- **"I'd use RAGAS"** (or any framework) — starting from a framework before knowing the failure modes; metrics chosen by fashion produce dashboards, not fixes.
+- **"LLM-as-judge with 1–5 scores"** without validation — Likert-style scales hide uncertainty, drift between judge versions, and are uncalibrated to *your* definition of failure. Binary pass/fail against a written rubric validates better.
+- **"A 100% pass rate means we're done"** — it usually means the eval set isn't challenging or the judge says yes to everything; check TNR.
+- **"We'll A/B test in production"** as step one — you need a working offline suite first, or you're experimenting on users with no hypothesis.
+
+### Trade-offs to raise unprompted
+
+- **Human labels are the entry fee.** A judge with zero calibration data is an unknown instrument; ~100 labeled examples is the minimum, and one internal domain expert should own the labels.
+- **Judges can be scoped narrow** — one judge per failure type beats a catch-all rubric (harder to validate, easier to overfit).
+- **Eval sets go stale** — retire cases that always pass, add cases from every new production failure; that's what "evaluation-driven development" actually means here.
+
+### Follow-up questions to expect
+
+1. "How do you detect leakage — eval answers memorized from training data?" (Time-split the eval corpus after the model's cutoff; paraphrase attacks; near-duplicate checks against training sets.)
+2. "Retrieval and generation scores moved in opposite directions after your change — ship it?" (Walk the taxonomy: a generator prompt tightening can fix groundedness while hurting readability; decide against the *task* metric, not component metrics.)
+3. "How much labeled data before you trust the judge?" (~100 per failure type, with TPR/TNR computed; below that, human spot-review every week.)
+
+### Exercise
+
+Take any AI feature you've built (or this repo's [RAG notes](../../102_AI-Application-Development/03-RAG/README.md) as a subject). Write out 20 hypothetical failure traces, group them into a counted taxonomy, and design one evaluator per category — deterministic where possible. Then state what TPR/TNR you'd need before trusting a judge. The [evaluation labs](../../labs/README.md) let you implement the deterministic parts.
+
+### Scoring criteria
+
+- **3:** error-analysis-first ordering, taxonomy with counts, at least one deterministic evaluator, and *mentions* judge validation.
+- **4:** includes judge TPR/TNR with target numbers, the cost ladder (deterministic → human → judge), regression-suite wiring, and the staleness argument.
+
+### References
+
+- Shankar & Husain, *Evals for AI Engineers* — public FAQ and the archived `evals-skills` methodology (error analysis first; judge validation with TPR/TNR) — reviewed November 2026.
+- Hamel Husain, "Your AI Product Needs Evals", hamel.dev, 2024.
+- This repository's [evaluation section](../../105_AI-Evaluation/README.md), especially [eval engineering](../../105_AI-Evaluation/05-eval-engineering.md) and [dataset engineering](../../105_AI-Evaluation/06-evaluation-datasets.md).
