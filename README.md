@@ -2,7 +2,7 @@
 
 A curriculum and field guide for building, evaluating and operating AI systems.
 
-> **[Open the interactive site index](https://adilshamim8.github.io/AI-Engineering/)** — every section, course lecture, study aid, and all 270 indexed files of this repository on one searchable page, styled as a companion to the [AI-Safety site](https://adilshamim8.github.io/AI-Safety/). Works on phone and desktop. (270 counts the repository's indexed content files — notes, courses, guides, and data; the site's own build templates and this README's tooling are excluded by design, so `git ls-files` shows 277 tracked files in total.)
+> **[Open the interactive site index](https://adilshamim8.github.io/AI-Engineering/)** — every section, course lecture, study aid, and all 312 indexed files of this repository on one searchable page, styled as a companion to the [AI-Safety site](https://adilshamim8.github.io/AI-Safety/). Works on phone and desktop. (312 counts the repository's indexed content files — notes, courses, guides, labs, and data; the site's own build templates are excluded by design. `python3 tools/build_site.py` regenerates this count from the repository tree, and `python3 tools/check_counts.py` fails if this README's figure ever disagrees with the real index — the count can no longer silently drift.)
 
 ## New here? Start with this section
 
