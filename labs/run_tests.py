@@ -22,14 +22,22 @@ def run_lab(name):
     if not os.path.exists(test_path):
         print(f"SKIP {name}: no tests.py")
         return True
+    # Labs share module names (starter/solution/fixture). Purge any cached
+    # copies so each lab loads ITS OWN modules, not the previous lab's.
+    for mod_name in ("starter", "solution", "fixture"):
+        sys.modules.pop(mod_name, None)
     spec = importlib.util.spec_from_file_location(f"lab_{name.replace('-', '_')}", test_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    if hasattr(mod, "run_all"):
-        print(f"=== {name} ===")
-        return mod.run_all()
-    print(f"SKIP {name}: tests.py has no run_all()")
-    return False
+    try:
+        if hasattr(mod, "run_all"):
+            print(f"=== {name} ===")
+            return mod.run_all()
+        print(f"SKIP {name}: tests.py has no run_all()")
+        return False
+    finally:
+        for mod_name in ("starter", "solution", "fixture"):
+            sys.modules.pop(mod_name, None)
 
 
 def main():
