@@ -17,6 +17,8 @@
 
 *"Most people use LLMs. This curriculum teaches you to understand them."*
 
+> **From theory to practice:** read this section → implement [stable softmax and attention](../labs/attention-softmax/README.md) in code → answer the [LLM theory questions](../interview/questions/01-theory.md) closed-book → run [mock round 2 (technical fundamentals)](../interview/11-mock-interviews.md).
+
 </div>
 
 ---
