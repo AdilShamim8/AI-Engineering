@@ -75,3 +75,65 @@ Given Q, K, V above and a causal mask, compute the output by hand, then modify t
 - "Attention Is All You Need", Vaswani et al., 2017 — §3.2 defines scaled dot-product attention and multi-head attention.
 - PyTorch scaled-dot-product attention docs, pytorch.org — the production form with fused kernels.
 - This repository's [transformer architecture note](../../101_LLM-Literacy/01-LLM%20101/2.%20Transformer%20Architecture%20%28System%20Layer%29.md).
+
+
+
+---
+
+## 2. When should you fine-tune, when RAG, and when is prompting enough? Justify with the failure mode you're fixing.
+
+**Competency:** D — Applied AI engineering · **Difficulty:** core, asked at every level · **Prerequisites:** what fine-tuning and retrieval each change, [102's decision note](../../102_AI-Application-Development/05-Fine-Tuning/9.%20Fine-Tuning%20vs%20RAG%20vs%20Prompt%20Engineering.md)
+
+### First-principles intuition
+
+Strip away the tools and there are only four things you can change about an LLM system: **what it knows** (facts), **how it behaves** (style, format, defaults), **what it sees** (context), and **what it may do** (tools/policy). Map every technique onto that grid and the decision collapses:
+
+| You need to change | Right technique | Wrong technique |
+|---|---|---|
+| Knowledge — current, private, changing facts | RAG (put facts in context) | Fine-tuning (bakes facts into weights; goes stale, hard to audit or delete) |
+| Behavior — tone, format, domain style, reliable schema output | Fine-tuning (or few-shot prompting first) | RAG (context changes knowledge, not defaults) |
+| What the model sees per request | Context/prompt engineering | Fine-tuning (a sledgehammer for a per-request problem) |
+| Capabilities — new actions | Tool calling / workflow code | Fine-tuning (tools are runtime, not weights) |
+
+### The 60-second interview answer
+
+"Prompting first — it's the cheapest lever and every other technique still depends on it. RAG when the failure is knowledge: private, changing, or citeable facts — because retrieval updates with your corpus, shows its sources, and honors deletion. Fine-tune when the failure is behavior: the model must reliably follow a format, adopt a domain voice, or cut cost/latency by shrinking — and enough labeled input→output pairs exist to teach it. If someone proposes fine-tuning to 'make the model know our docs', I push back: weights are a terrible database — stale on training, no provenance, and impossible to delete. The honest sequencing is: fix the prompt, then retrieval quality, then — only with a dataset and a measured gap — fine-tune. And the three compose: a fine-tuned small model with RAG is a common production stack."
+
+### Concrete example with numbers
+
+Ticket-routing classifier over 40 product categories. Prompt-only GPT-class model: 71% accuracy on a 500-ticket golden set, ~$0.004 and ~900ms per ticket. Failure analysis shows errors are *format drift and category confusion on similar products* — a behavior problem, not knowledge. Fine-tuning a 8B-class model on 20k labeled tickets: 93% accuracy at ~$0.0002 and ~120ms (self-hosted) — behavior was exactly what fine-tuning teaches. Conversely, when the same product later needed answers from a 2M-page policy corpus that updates daily, no amount of fine-tuning closes the gap — that data lives in a retrieval index, and 30 stale snapshots in weights would be an audit failure. **The failure mode decides the tool; the tool never comes first.**
+
+### Common incorrect answers
+
+- **"Fine-tuning makes the model smarter"** — it adapts behavior on the distribution you trained; out-of-distribution it can regress.
+- **"RAG is always cheaper than fine-tuning"** — capital cost vs. operating cost: fine-tuning costs once, retrieval costs every query (embedding, search, longer prompts). At low volume with a huge corpus, either can win.
+- **"We have data, so fine-tune"** — data volume doesn't tell you the failure type. If errors are missing facts, 100k more examples teach the model to *guess plausibly* — the worst possible behavior.
+- **"Few-shot prompting in every call"** — fine for prototypes; at scale it inflates every request's token bill when the behavior could be trained in once.
+
+### Trade-offs to raise unprompted
+
+- **Freshness & auditability:** RAG re-indexes in minutes and cites sources; weights are frozen until the next training run and cite nothing.
+- **Data volume & cost curves:** fine-tuning needs hundreds-to-thousands of examples and one training cost; RAG needs zero labeled examples but pays per request forever.
+- **Latency:** fine-tuned small models beat big-model+RAG on p50; retrieval adds a stage that can spike p99.
+- **The combination answer:** real systems stack them — a router (fine-tuned or small-model) + RAG for facts + a fine-tuned generator for voice.
+
+### Follow-up questions to expect
+
+1. "Our fine-tuned model got *worse* at general Q&A — why?" (Catastrophic forgetting; needs mixing general data, LoRA with small rank, or scope narrowing.)
+2. "How would you measure that fine-tuning beat prompting?" (Same held-out golden set, both pipelines, compare accuracy *and* cost *and* latency — never accuracy alone.)
+3. "When is prompting genuinely enough?" (High tolerance for occasional error, low volume, task inside the base model's competence, no private data needed.)
+
+### Exercise
+
+Write down three production failures: (a) model invents a refund policy number, (b) model outputs valid JSON only 80% of the time, (c) model answers in English for Bengali users. For each: which cell of the grid above, which technique, and what you'd measure to confirm the fix. Check your reasoning against the [decision note](../../102_AI-Application-Development/05-Fine-Tuning/9.%20Fine-Tuning%20vs%20RAG%20vs%20Prompt%20Engineering.md).
+
+### Scoring criteria
+
+- **3:** picks the right technique per failure mode with one concrete example.
+- **4:** structures the answer around the know/see/behave/can-do grid, gives cost curves with numbers, and names the composed production stack.
+
+### References
+
+- Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Models", 2020 — the original RAG framing (knowledge in context).
+- Hu et al., "LoRA", 2021 — the parameter-efficient fine-tuning that made behavior-training cheap.
+- This repository's [decision note](../../102_AI-Application-Development/05-Fine-Tuning/9.%20Fine-Tuning%20vs%20RAG%20vs%20Prompt%20Engineering.md) and [RAG unit](../../102_AI-Application-Development/03-RAG/README.md).
