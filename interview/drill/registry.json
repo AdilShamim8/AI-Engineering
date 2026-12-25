@@ -1,0 +1,3762 @@
+{
+ "_meta": {
+  "description": "Interview drill registry: every entry points at the real bank question (file+line); the harness NEVER stores answers, it stores anchors.",
+  "generated": "2026-12-25",
+  "counts": {
+   "theory": 259,
+   "coding": 27,
+   "project-deep-dive": 28,
+   "ai-system-design": 24,
+   "behavioral": 44,
+   "home-assignments": 34
+  },
+  "scope_note": "416 of the 425 bank answers are anchored; the 9 remaining answers in home-assignments are embedded inside assignment walkthroughs without a directly preceding question bullet, and are intentionally excluded rather than mis-anchored.",
+  "competency_note": "Competency tags follow interview/00-competency-framework.md; theory-bank sections are tagged by section-topic rules (see harness build_registry)."
+ },
+ "questions": [
+  {
+   "id": "theory-001",
+   "bank": "theory",
+   "section": "Reasoning Models & Test-Time Compute (2026 Meta)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 11,
+   "text": "How does test-time compute scaling differ from pre-training compute scaling?"
+  },
+  {
+   "id": "theory-002",
+   "bank": "theory",
+   "section": "Reasoning Models & Test-Time Compute (2026 Meta)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 13,
+   "text": "Explain how reinforcement learning with verifiable rewards (RLVR) is used to train reasoning models (e.g., DeepSeek-R1, OpenAI o1/o3)."
+  },
+  {
+   "id": "theory-003",
+   "bank": "theory",
+   "section": "Reasoning Models & Test-Time Compute (2026 Meta)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 15,
+   "text": "What is the difference between an Outcome Reward Model (ORM) and a Process Reward Model (PRM)?"
+  },
+  {
+   "id": "theory-004",
+   "bank": "theory",
+   "section": "Reasoning Models & Test-Time Compute (2026 Meta)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 17,
+   "text": "When should you choose a fast standard model (Claude 3.5 Sonnet / GPT-4o) versus an extended reasoning model in production?"
+  },
+  {
+   "id": "theory-005",
+   "bank": "theory",
+   "section": "Reasoning Models & Test-Time Compute (2026 Meta)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 19,
+   "text": "How do you handle latency and token billing when using models that generate hidden or extended chain-of-thought tokens?"
+  },
+  {
+   "id": "theory-006",
+   "bank": "theory",
+   "section": "How LLMs Work",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 23,
+   "text": "How do large language models generate text? Walk through the inference process step by step."
+  },
+  {
+   "id": "theory-007",
+   "bank": "theory",
+   "section": "How LLMs Work",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 25,
+   "text": "What is the difference between autoregressive and masked language modeling?"
+  },
+  {
+   "id": "theory-008",
+   "bank": "theory",
+   "section": "How LLMs Work",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 27,
+   "text": "Explain the difference between greedy decoding, beam search, top-k, top-p (nucleus), and min-p sampling."
+  },
+  {
+   "id": "theory-009",
+   "bank": "theory",
+   "section": "How LLMs Work",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 29,
+   "text": "What is a logit and how does it relate to probability distributions over vocabulary?"
+  },
+  {
+   "id": "theory-010",
+   "bank": "theory",
+   "section": "Temperature and Sampling",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 33,
+   "text": "What does temperature control in an LLM? What happens at temperature=0 vs temperature=2?"
+  },
+  {
+   "id": "theory-011",
+   "bank": "theory",
+   "section": "Temperature and Sampling",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 35,
+   "text": "When would you use a low temperature vs a high temperature in production?"
+  },
+  {
+   "id": "theory-012",
+   "bank": "theory",
+   "section": "Temperature and Sampling",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 37,
+   "text": "How do top-k and top-p interact with temperature? What are reasonable defaults for a chatbot vs a code generator?"
+  },
+  {
+   "id": "theory-013",
+   "bank": "theory",
+   "section": "Temperature and Sampling",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 39,
+   "text": "What is min-p sampling and why might it be preferred over top-p? [^1]"
+  },
+  {
+   "id": "theory-014",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 43,
+   "text": "What is a context window and why does it matter for production systems?"
+  },
+  {
+   "id": "theory-015",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 45,
+   "text": "How do you handle conversations that exceed the context window?"
+  },
+  {
+   "id": "theory-016",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 47,
+   "text": "Explain sliding window approaches vs. summarization vs. retrieval-based memory."
+  },
+  {
+   "id": "theory-017",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 49,
+   "text": "What is the difference between context window and effective context length?"
+  },
+  {
+   "id": "theory-018",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 51,
+   "text": "How do different models handle long contexts? Compare GPT-4o, Claude, Gemini, and open-source models."
+  },
+  {
+   "id": "theory-019",
+   "bank": "theory",
+   "section": "Context Window and Memory Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 53,
+   "text": "What is \"lost in the middle\" and how do you mitigate it? [^2]"
+  },
+  {
+   "id": "theory-020",
+   "bank": "theory",
+   "section": "Fundamentals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 61,
+   "text": "What is RAG and why has it become the dominant pattern for LLM applications?"
+  },
+  {
+   "id": "theory-021",
+   "bank": "theory",
+   "section": "Fundamentals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 64,
+   "text": "What are the core components of a RAG pipeline?"
+  },
+  {
+   "id": "theory-022",
+   "bank": "theory",
+   "section": "Fundamentals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 67,
+   "text": "How does RAG differ from fine-tuning? When would you choose one over the other?"
+  },
+  {
+   "id": "theory-023",
+   "bank": "theory",
+   "section": "Text vs. Vector Search",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 71,
+   "text": "What is vector search and how does it differ from keyword/BM25 search?"
+  },
+  {
+   "id": "theory-024",
+   "bank": "theory",
+   "section": "Text vs. Vector Search",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 74,
+   "text": "When would you use BM25 over dense retrieval? When would you combine them?"
+  },
+  {
+   "id": "theory-025",
+   "bank": "theory",
+   "section": "Text vs. Vector Search",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 77,
+   "text": "What is hybrid search and why is it often better than either approach alone?"
+  },
+  {
+   "id": "theory-026",
+   "bank": "theory",
+   "section": "Text vs. Vector Search",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 80,
+   "text": "Explain the role of embeddings in RAG. How do you choose an embedding model?"
+  },
+  {
+   "id": "theory-027",
+   "bank": "theory",
+   "section": "Text vs. Vector Search",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 83,
+   "text": "What is chunking and why does chunking strategy matter? Compare fixed-size, semantic, and recursive chunking."
+  },
+  {
+   "id": "theory-028",
+   "bank": "theory",
+   "section": "Hallucination Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 87,
+   "text": "How do you detect hallucinations in a RAG system?"
+  },
+  {
+   "id": "theory-029",
+   "bank": "theory",
+   "section": "Hallucination Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 90,
+   "text": "What strategies reduce hallucination? (grounding, citations, temperature tuning, chain-of-thought)"
+  },
+  {
+   "id": "theory-030",
+   "bank": "theory",
+   "section": "Hallucination Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 93,
+   "text": "How do you handle \"I don't know\" — teaching models to refuse when context is insufficient?"
+  },
+  {
+   "id": "theory-031",
+   "bank": "theory",
+   "section": "Hallucination Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 96,
+   "text": "What is the difference between faithfulness and relevance in RAG evaluation?"
+  },
+  {
+   "id": "theory-032",
+   "bank": "theory",
+   "section": "Citations and Attribution",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 100,
+   "text": "How do you implement citation/attribution in a RAG pipeline?"
+  },
+  {
+   "id": "theory-033",
+   "bank": "theory",
+   "section": "Citations and Attribution",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 103,
+   "text": "What are inline citations vs. end-of-response citations? Trade-offs?"
+  },
+  {
+   "id": "theory-034",
+   "bank": "theory",
+   "section": "Citations and Attribution",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 106,
+   "text": "How do you verify that citations actually support the claims they're attached to?"
+  },
+  {
+   "id": "theory-035",
+   "bank": "theory",
+   "section": "Semantic Caching",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 110,
+   "text": "What is semantic caching and when is it useful?"
+  },
+  {
+   "id": "theory-036",
+   "bank": "theory",
+   "section": "Semantic Caching",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 113,
+   "text": "How do you measure cache hit rate for semantic caches vs. exact caches?"
+  },
+  {
+   "id": "theory-037",
+   "bank": "theory",
+   "section": "Semantic Caching",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 116,
+   "text": "What are the failure modes of semantic caching? When does it hurt more than it helps?"
+  },
+  {
+   "id": "theory-038",
+   "bank": "theory",
+   "section": "Scaling to Millions",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 120,
+   "text": "How do you scale a RAG system to millions of documents?"
+  },
+  {
+   "id": "theory-039",
+   "bank": "theory",
+   "section": "Scaling to Millions",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 123,
+   "text": "What are the trade-offs between different vector databases at scale? (Pinecone, Weaviate, Qdrant, Milvus, pgvector)"
+  },
+  {
+   "id": "theory-040",
+   "bank": "theory",
+   "section": "Scaling to Millions",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 126,
+   "text": "How do you handle real-time document updates in a RAG pipeline?"
+  },
+  {
+   "id": "theory-041",
+   "bank": "theory",
+   "section": "Scaling to Millions",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 129,
+   "text": "What is the role of approximate nearest neighbor (ANN) search in scaling RAG?"
+  },
+  {
+   "id": "theory-042",
+   "bank": "theory",
+   "section": "Trade-offs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 133,
+   "text": "Latency vs. retrieval quality: how do you navigate this trade-off?"
+  },
+  {
+   "id": "theory-043",
+   "bank": "theory",
+   "section": "Trade-offs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 136,
+   "text": "Cost vs. accuracy: when is a cheaper model with more context better than an expensive model with less?"
+  },
+  {
+   "id": "theory-044",
+   "bank": "theory",
+   "section": "Trade-offs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 139,
+   "text": "Freshness vs. consistency: how do you handle documents that change frequently?"
+  },
+  {
+   "id": "theory-045",
+   "bank": "theory",
+   "section": "What Makes Systems Agentic",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 147,
+   "text": "What distinguishes an agentic system from a standard LLM pipeline?"
+  },
+  {
+   "id": "theory-046",
+   "bank": "theory",
+   "section": "What Makes Systems Agentic",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 149,
+   "text": "Explain the spectrum from zero-shot prompting → chain-of-thought → ReAct → full autonomy."
+  },
+  {
+   "id": "theory-047",
+   "bank": "theory",
+   "section": "What Makes Systems Agentic",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 151,
+   "text": "When are agents the wrong choice? What problems are better solved with simpler pipelines?"
+  },
+  {
+   "id": "theory-048",
+   "bank": "theory",
+   "section": "Essential Components",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 155,
+   "text": "What are the essential components of an agent system? (planning, tool use, memory, observability)"
+  },
+  {
+   "id": "theory-049",
+   "bank": "theory",
+   "section": "Essential Components",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 157,
+   "text": "How do you design a tool interface that an LLM can reliably use?"
+  },
+  {
+   "id": "theory-050",
+   "bank": "theory",
+   "section": "Essential Components",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 159,
+   "text": "What is tool selection and how do you handle the case where multiple tools could apply?"
+  },
+  {
+   "id": "theory-051",
+   "bank": "theory",
+   "section": "Essential Components",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 161,
+   "text": "How do you manage agent state across multiple turns and tool calls?"
+  },
+  {
+   "id": "theory-052",
+   "bank": "theory",
+   "section": "When Agents Go Wrong",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 165,
+   "text": "What are the common failure modes of agent systems? (infinite loops, tool misuse, compounding errors, hallucinated tool calls)"
+  },
+  {
+   "id": "theory-053",
+   "bank": "theory",
+   "section": "When Agents Go Wrong",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 167,
+   "text": "How do you prevent infinite loops in agent systems? (max iterations, budget limits, loop detection)"
+  },
+  {
+   "id": "theory-054",
+   "bank": "theory",
+   "section": "When Agents Go Wrong",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 169,
+   "text": "How do you handle agent systems that spiral — making errors that compound with each step?"
+  },
+  {
+   "id": "theory-055",
+   "bank": "theory",
+   "section": "Sandboxing and Security",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 173,
+   "text": "Why is sandboxing important for agent systems that execute code?"
+  },
+  {
+   "id": "theory-056",
+   "bank": "theory",
+   "section": "Sandboxing and Security",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 175,
+   "text": "What are the security risks of giving LLMs tool access? (prompt injection via tool output, data exfiltration, privilege escalation)"
+  },
+  {
+   "id": "theory-057",
+   "bank": "theory",
+   "section": "Sandboxing and Security",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 177,
+   "text": "How do you implement guardrails for agent systems without over-constraining them?"
+  },
+  {
+   "id": "theory-058",
+   "bank": "theory",
+   "section": "Sandboxing and Security",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 179,
+   "text": "What is the principle of least privilege and how does it apply to agent tool design?"
+  },
+  {
+   "id": "theory-059",
+   "bank": "theory",
+   "section": "Agent Design Questions",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 183,
+   "text": "Design an agent that can research a topic and write a report. What tools does it need? What are the failure modes?"
+  },
+  {
+   "id": "theory-060",
+   "bank": "theory",
+   "section": "Agent Design Questions",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 185,
+   "text": "How would you build a multi-agent system where agents collaborate? What coordination protocol would you use?"
+  },
+  {
+   "id": "theory-061",
+   "bank": "theory",
+   "section": "Agent Design Questions",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 187,
+   "text": "When would you use a single agent with many tools vs. multiple specialized agents?"
+  },
+  {
+   "id": "theory-062",
+   "bank": "theory",
+   "section": "What Is Context Engineering",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 197,
+   "text": "What is context engineering and how does it differ from prompt engineering?"
+  },
+  {
+   "id": "theory-063",
+   "bank": "theory",
+   "section": "What Is Context Engineering",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 199,
+   "text": "Why has context engineering become critical as context windows have grown to 1M+ tokens?"
+  },
+  {
+   "id": "theory-064",
+   "bank": "theory",
+   "section": "What Is Context Engineering",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 201,
+   "text": "Explain the analogy: \"Context engineering is to LLMs what feature engineering was to traditional ML.\" [^3]"
+  },
+  {
+   "id": "theory-065",
+   "bank": "theory",
+   "section": "Context Window Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 205,
+   "text": "How do you prioritize what goes into a finite context window?"
+  },
+  {
+   "id": "theory-066",
+   "bank": "theory",
+   "section": "Context Window Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 207,
+   "text": "What is the \"attention dilution\" problem and how do you mitigate it?"
+  },
+  {
+   "id": "theory-067",
+   "bank": "theory",
+   "section": "Context Window Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 209,
+   "text": "How do you handle multi-turn conversations without losing important earlier context?"
+  },
+  {
+   "id": "theory-068",
+   "bank": "theory",
+   "section": "Context Window Management",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 211,
+   "text": "What is context window budgeting and how do you allocate tokens across system prompt, retrieved context, conversation history, and output space?"
+  },
+  {
+   "id": "theory-069",
+   "bank": "theory",
+   "section": "Dynamic Context Assembly",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 215,
+   "text": "What is dynamic context assembly and why is it superior to static prompts?"
+  },
+  {
+   "id": "theory-070",
+   "bank": "theory",
+   "section": "Dynamic Context Assembly",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 217,
+   "text": "How do you build a context assembly pipeline that adapts to user queries?"
+  },
+  {
+   "id": "theory-071",
+   "bank": "theory",
+   "section": "Dynamic Context Assembly",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 219,
+   "text": "Explain query-driven context retrieval vs. pre-loaded context vs. hybrid approaches."
+  },
+  {
+   "id": "theory-072",
+   "bank": "theory",
+   "section": "Context Pruning",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 223,
+   "text": "What is context pruning and when is it necessary?"
+  },
+  {
+   "id": "theory-073",
+   "bank": "theory",
+   "section": "Context Pruning",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 225,
+   "text": "How do you decide what to remove from context without losing critical information?"
+  },
+  {
+   "id": "theory-074",
+   "bank": "theory",
+   "section": "Context Pruning",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 227,
+   "text": "What is \"context compression\" and how does it differ from summarization?"
+  },
+  {
+   "id": "theory-075",
+   "bank": "theory",
+   "section": "Context Pruning",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 229,
+   "text": "How do re-ranking models play a role in context pruning?"
+  },
+  {
+   "id": "theory-076",
+   "bank": "theory",
+   "section": "Multi-Source Context Fusion",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 233,
+   "text": "How do you combine context from multiple sources (RAG, tools, conversation, knowledge graph) without creating contradictions?"
+  },
+  {
+   "id": "theory-077",
+   "bank": "theory",
+   "section": "Multi-Source Context Fusion",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 235,
+   "text": "What is the \"context collision\" problem and how do you resolve it?"
+  },
+  {
+   "id": "theory-078",
+   "bank": "theory",
+   "section": "Multi-Source Context Fusion",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 237,
+   "text": "How do you maintain consistency when fusing context from sources with different recency and reliability?"
+  },
+  {
+   "id": "theory-079",
+   "bank": "theory",
+   "section": "Context Caching Strategies",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 241,
+   "text": "What is prefix caching and how does it reduce latency and cost?"
+  },
+  {
+   "id": "theory-080",
+   "bank": "theory",
+   "section": "Context Caching Strategies",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 243,
+   "text": "How do Anthropic's prompt caching and OpenAI's cached responses work?"
+  },
+  {
+   "id": "theory-081",
+   "bank": "theory",
+   "section": "Context Caching Strategies",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 245,
+   "text": "When is context caching counterproductive? (frequently changing system prompts, per-user personalization)"
+  },
+  {
+   "id": "theory-082",
+   "bank": "theory",
+   "section": "Context Caching Strategies",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 247,
+   "text": "How do you measure cache hit rates and cost savings in production?"
+  },
+  {
+   "id": "theory-083",
+   "bank": "theory",
+   "section": "Consistency",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 255,
+   "text": "How do you measure consistency of LLM outputs? Why is it important?"
+  },
+  {
+   "id": "theory-084",
+   "bank": "theory",
+   "section": "Consistency",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 257,
+   "text": "What is the difference between determinism and consistency in LLM outputs?"
+  },
+  {
+   "id": "theory-085",
+   "bank": "theory",
+   "section": "Consistency",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 259,
+   "text": "How do you test for regression when updating prompts or models?"
+  },
+  {
+   "id": "theory-086",
+   "bank": "theory",
+   "section": "Chatbot Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 263,
+   "text": "How do you evaluate a chatbot? What metrics matter?"
+  },
+  {
+   "id": "theory-087",
+   "bank": "theory",
+   "section": "Chatbot Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 265,
+   "text": "What is LLM-as-a-judge and what are its biases?"
+  },
+  {
+   "id": "theory-088",
+   "bank": "theory",
+   "section": "Chatbot Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 267,
+   "text": "How do you create a golden dataset for chatbot evaluation?"
+  },
+  {
+   "id": "theory-089",
+   "bank": "theory",
+   "section": "Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 271,
+   "text": "What are the standard metrics for evaluating LLM outputs? (BLEU, ROUGE, BERTScore, METEOR — and why most are inadequate)"
+  },
+  {
+   "id": "theory-090",
+   "bank": "theory",
+   "section": "Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 273,
+   "text": "What is faithfulness, relevance, and coherence in the context of LLM evaluation?"
+  },
+  {
+   "id": "theory-091",
+   "bank": "theory",
+   "section": "Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 275,
+   "text": "How do you measure answer quality when there's no single ground truth?"
+  },
+  {
+   "id": "theory-092",
+   "bank": "theory",
+   "section": "Golden Datasets",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 279,
+   "text": "What is a golden dataset and how do you build one for AI systems?"
+  },
+  {
+   "id": "theory-093",
+   "bank": "theory",
+   "section": "Golden Datasets",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 281,
+   "text": "How do you keep golden datasets from going stale as models and prompts change?"
+  },
+  {
+   "id": "theory-094",
+   "bank": "theory",
+   "section": "Golden Datasets",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 283,
+   "text": "What is the minimum viable evaluation set size?"
+  },
+  {
+   "id": "theory-095",
+   "bank": "theory",
+   "section": "Hallucination Detection",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 287,
+   "text": "How do you detect hallucinations in production? (self-consistency, entailment scoring, retrieval verification)"
+  },
+  {
+   "id": "theory-096",
+   "bank": "theory",
+   "section": "Hallucination Detection",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 289,
+   "text": "What is the difference between intrinsic and extrinsic hallucinations?"
+  },
+  {
+   "id": "theory-097",
+   "bank": "theory",
+   "section": "Hallucination Detection",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 291,
+   "text": "How do you build a hallucination detection system that doesn't itself hallucinate?"
+  },
+  {
+   "id": "theory-098",
+   "bank": "theory",
+   "section": "RAG Evaluation",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 295,
+   "text": "What frameworks exist for RAG evaluation? (RAGAS, ARES, DeepEval, TruLens)"
+  },
+  {
+   "id": "theory-099",
+   "bank": "theory",
+   "section": "RAG Evaluation",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 297,
+   "text": "What are the key RAG evaluation dimensions? (context relevance, answer faithfulness, answer relevance)"
+  },
+  {
+   "id": "theory-100",
+   "bank": "theory",
+   "section": "RAG Evaluation",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 299,
+   "text": "How do you evaluate retrieval quality separately from generation quality?"
+  },
+  {
+   "id": "theory-101",
+   "bank": "theory",
+   "section": "Agent Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 303,
+   "text": "How do you evaluate autonomous agent systems? What makes this harder than evaluating single-turn outputs?"
+  },
+  {
+   "id": "theory-102",
+   "bank": "theory",
+   "section": "Agent Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 305,
+   "text": "What is trajectory evaluation and how does it work?"
+  },
+  {
+   "id": "theory-103",
+   "bank": "theory",
+   "section": "Agent Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 307,
+   "text": "How do you test edge cases in agent systems (tool failures, unexpected inputs, compounding errors)?"
+  },
+  {
+   "id": "theory-104",
+   "bank": "theory",
+   "section": "Operational Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 315,
+   "text": "What metrics should you monitor for an LLM application in production? (latency, error rate, token usage, cost, user satisfaction)"
+  },
+  {
+   "id": "theory-105",
+   "bank": "theory",
+   "section": "Operational Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 318,
+   "text": "How do you set up alerting for LLM-specific issues (hallucination spikes, cost anomalies, latency degradation)?"
+  },
+  {
+   "id": "theory-106",
+   "bank": "theory",
+   "section": "Operational Metrics",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 321,
+   "text": "What is \"model drift\" and how do you detect it?"
+  },
+  {
+   "id": "theory-107",
+   "bank": "theory",
+   "section": "Production Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 325,
+   "text": "How do you continuously evaluate LLM outputs in production without manual review?"
+  },
+  {
+   "id": "theory-108",
+   "bank": "theory",
+   "section": "Production Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 328,
+   "text": "What is shadow evaluation and how does it work?"
+  },
+  {
+   "id": "theory-109",
+   "bank": "theory",
+   "section": "Production Evaluation",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 331,
+   "text": "How do you A/B test prompts and models in production?"
+  },
+  {
+   "id": "theory-110",
+   "bank": "theory",
+   "section": "Model Testing",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 335,
+   "text": "How do you test LLM-based features before deployment?"
+  },
+  {
+   "id": "theory-111",
+   "bank": "theory",
+   "section": "Model Testing",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 338,
+   "text": "What is the difference between unit testing, integration testing, and end-to-end testing for AI systems?"
+  },
+  {
+   "id": "theory-112",
+   "bank": "theory",
+   "section": "Model Testing",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 341,
+   "text": "How do you write tests for non-deterministic systems?"
+  },
+  {
+   "id": "theory-113",
+   "bank": "theory",
+   "section": "Hallucination Rate",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 345,
+   "text": "How do you measure hallucination rate in production?"
+  },
+  {
+   "id": "theory-114",
+   "bank": "theory",
+   "section": "Hallucination Rate",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 348,
+   "text": "What is an acceptable hallucination rate for different applications? (medical: ~0%, search: ~5%, creative: ~20%)"
+  },
+  {
+   "id": "theory-115",
+   "bank": "theory",
+   "section": "Hallucination Rate",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 351,
+   "text": "How do you balance false positives and false negatives in hallucination detection?"
+  },
+  {
+   "id": "theory-116",
+   "bank": "theory",
+   "section": "Autonomous Agent Monitoring",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 355,
+   "text": "What additional monitoring is needed for autonomous agents vs. single-turn LLM calls?"
+  },
+  {
+   "id": "theory-117",
+   "bank": "theory",
+   "section": "Autonomous Agent Monitoring",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 358,
+   "text": "How do you track agent trajectories and detect anomalous behavior?"
+  },
+  {
+   "id": "theory-118",
+   "bank": "theory",
+   "section": "Autonomous Agent Monitoring",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 361,
+   "text": "What is \"agent observability\" and what tools exist? (LangSmith, Arize, Honeycomb)"
+  },
+  {
+   "id": "theory-119",
+   "bank": "theory",
+   "section": "Latency Reduction",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 367,
+   "text": "What is Time to First Token (TTFT) and why does it matter for user experience?"
+  },
+  {
+   "id": "theory-120",
+   "bank": "theory",
+   "section": "Latency Reduction",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 369,
+   "text": "How do you reduce TTFT? (speculative decoding, prefix caching, model distillation, streaming)"
+  },
+  {
+   "id": "theory-121",
+   "bank": "theory",
+   "section": "Latency Reduction",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 371,
+   "text": "What is the relationship between model size and latency? How do you choose the right model tier?"
+  },
+  {
+   "id": "theory-122",
+   "bank": "theory",
+   "section": "Benchmarking",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 375,
+   "text": "How do you benchmark LLM performance in production?"
+  },
+  {
+   "id": "theory-123",
+   "bank": "theory",
+   "section": "Benchmarking",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 377,
+   "text": "What are the standard benchmarks and why are they often misleading? (MMLU, HumanEval, MT-Bench, Arena)"
+  },
+  {
+   "id": "theory-124",
+   "bank": "theory",
+   "section": "Benchmarking",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 379,
+   "text": "How do you create custom benchmarks that reflect your actual use case?"
+  },
+  {
+   "id": "theory-125",
+   "bank": "theory",
+   "section": "Token Costs",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 383,
+   "text": "How do you estimate and control token costs for an LLM application?"
+  },
+  {
+   "id": "theory-126",
+   "bank": "theory",
+   "section": "Token Costs",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 385,
+   "text": "What is the cost breakdown of a typical RAG pipeline? (embedding, retrieval, generation, caching)"
+  },
+  {
+   "id": "theory-127",
+   "bank": "theory",
+   "section": "Token Costs",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 387,
+   "text": "How do you reduce token costs without sacrificing quality? (prompt optimization, context pruning, model tiering, caching)"
+  },
+  {
+   "id": "theory-128",
+   "bank": "theory",
+   "section": "Cost vs. Quality",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 391,
+   "text": "When is it worth paying 10x more for a better model? When is a cheaper model sufficient?"
+  },
+  {
+   "id": "theory-129",
+   "bank": "theory",
+   "section": "Cost vs. Quality",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 393,
+   "text": "How do you build a model tiering system that routes queries to the cheapest adequate model?"
+  },
+  {
+   "id": "theory-130",
+   "bank": "theory",
+   "section": "Cost vs. Quality",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 395,
+   "text": "What is \"quality-adjusted cost\" and how do you measure it?"
+  },
+  {
+   "id": "theory-131",
+   "bank": "theory",
+   "section": "Budget Estimation",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 399,
+   "text": "How do you estimate the cost of an AI feature before building it?"
+  },
+  {
+   "id": "theory-132",
+   "bank": "theory",
+   "section": "Budget Estimation",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 401,
+   "text": "How do you set and enforce token budgets for agent systems?"
+  },
+  {
+   "id": "theory-133",
+   "bank": "theory",
+   "section": "Budget Estimation",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 403,
+   "text": "What is \"cost observability\" and how do you implement it?"
+  },
+  {
+   "id": "theory-134",
+   "bank": "theory",
+   "section": "LLM Guardrails",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 411,
+   "text": "What are LLM guardrails and why are they necessary?"
+  },
+  {
+   "id": "theory-135",
+   "bank": "theory",
+   "section": "LLM Guardrails",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 413,
+   "text": "How do you implement input and output guardrails? (NeMo Guardrails, Guardrails AI, custom classifiers)"
+  },
+  {
+   "id": "theory-136",
+   "bank": "theory",
+   "section": "LLM Guardrails",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 415,
+   "text": "What is the tension between guardrail strictness and model capability?"
+  },
+  {
+   "id": "theory-137",
+   "bank": "theory",
+   "section": "PII Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 419,
+   "text": "How do you handle PII in LLM inputs and outputs?"
+  },
+  {
+   "id": "theory-138",
+   "bank": "theory",
+   "section": "PII Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 421,
+   "text": "What is PII detection and redaction? How do you implement it in a pipeline?"
+  },
+  {
+   "id": "theory-139",
+   "bank": "theory",
+   "section": "PII Handling",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 423,
+   "text": "What are the regulatory requirements (GDPR, CCPA, HIPAA) for PII in AI systems?"
+  },
+  {
+   "id": "theory-140",
+   "bank": "theory",
+   "section": "Prompt Injection",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 427,
+   "text": "What is prompt injection and why is it dangerous?"
+  },
+  {
+   "id": "theory-141",
+   "bank": "theory",
+   "section": "Prompt Injection",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 429,
+   "text": "What are the different types of prompt injection? (direct, indirect via tool output, jailbreaking)"
+  },
+  {
+   "id": "theory-142",
+   "bank": "theory",
+   "section": "Prompt Injection",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 431,
+   "text": "How do you defend against prompt injection? (input sanitization, output filtering, system prompt isolation, instruction hierarchy)"
+  },
+  {
+   "id": "theory-143",
+   "bank": "theory",
+   "section": "Prompt Injection",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 433,
+   "text": "What is the \"instruction hierarchy\" approach and how does Anthropic implement it? [^4]"
+  },
+  {
+   "id": "theory-144",
+   "bank": "theory",
+   "section": "Content Policy",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 437,
+   "text": "How do you implement content policy enforcement in an LLM application?"
+  },
+  {
+   "id": "theory-145",
+   "bank": "theory",
+   "section": "Content Policy",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 439,
+   "text": "What is the difference between refusal and redirection?"
+  },
+  {
+   "id": "theory-146",
+   "bank": "theory",
+   "section": "Content Policy",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 441,
+   "text": "How do you handle edge cases where content policy is ambiguous?"
+  },
+  {
+   "id": "theory-147",
+   "bank": "theory",
+   "section": "Code Execution Safety",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 445,
+   "text": "What are the risks of LLM-generated code execution?"
+  },
+  {
+   "id": "theory-148",
+   "bank": "theory",
+   "section": "Code Execution Safety",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 447,
+   "text": "How do you sandbox code execution for AI systems? (Docker, gVisor, WebAssembly, firecracker)"
+  },
+  {
+   "id": "theory-149",
+   "bank": "theory",
+   "section": "Code Execution Safety",
+   "competency": "G",
+   "file": "interview/questions/01-theory.md",
+   "line": 449,
+   "text": "What is the principle of least privilege for AI code execution environments?"
+  },
+  {
+   "id": "theory-150",
+   "bank": "theory",
+   "section": "When to Fine-Tune",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 457,
+   "text": "When should you fine-tune vs. use RAG vs. use prompt engineering?"
+  },
+  {
+   "id": "theory-151",
+   "bank": "theory",
+   "section": "When to Fine-Tune",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 459,
+   "text": "What are the hidden costs of fine-tuning? (data collection, evaluation, maintenance, model updates)"
+  },
+  {
+   "id": "theory-152",
+   "bank": "theory",
+   "section": "When to Fine-Tune",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 461,
+   "text": "How do you decide between fine-tuning and using a larger model with better prompting?"
+  },
+  {
+   "id": "theory-153",
+   "bank": "theory",
+   "section": "Instruction Tuning",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 465,
+   "text": "What is instruction tuning and why is it important?"
+  },
+  {
+   "id": "theory-154",
+   "bank": "theory",
+   "section": "Instruction Tuning",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 467,
+   "text": "How do you create an instruction tuning dataset?"
+  },
+  {
+   "id": "theory-155",
+   "bank": "theory",
+   "section": "Instruction Tuning",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 469,
+   "text": "What is the difference between instruction tuning and alignment tuning?"
+  },
+  {
+   "id": "theory-156",
+   "bank": "theory",
+   "section": "PEFT / LoRA",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 473,
+   "text": "What is Parameter-Efficient Fine-Tuning (PEFT) and why is it important?"
+  },
+  {
+   "id": "theory-157",
+   "bank": "theory",
+   "section": "PEFT / LoRA",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 475,
+   "text": "Explain LoRA: how does it work and what are its advantages?"
+  },
+  {
+   "id": "theory-158",
+   "bank": "theory",
+   "section": "PEFT / LoRA",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 477,
+   "text": "What is QLoRA and how does it differ from LoRA?"
+  },
+  {
+   "id": "theory-159",
+   "bank": "theory",
+   "section": "PEFT / LoRA",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 479,
+   "text": "How do you choose the LoRA rank (r) and alpha parameters?"
+  },
+  {
+   "id": "theory-160",
+   "bank": "theory",
+   "section": "RLHF / DPO",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 483,
+   "text": "What is RLHF and how does it work? Walk through the three steps."
+  },
+  {
+   "id": "theory-161",
+   "bank": "theory",
+   "section": "RLHF / DPO",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 485,
+   "text": "What is DPO and why has it become popular as an alternative to RLHF?"
+  },
+  {
+   "id": "theory-162",
+   "bank": "theory",
+   "section": "RLHF / DPO",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 487,
+   "text": "What are the limitations of RLHF? (reward hacking, alignment tax, distributional shift)"
+  },
+  {
+   "id": "theory-163",
+   "bank": "theory",
+   "section": "RLHF / DPO",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 489,
+   "text": "What is constitutional AI and how does Anthropic use it? [^5]"
+  },
+  {
+   "id": "theory-164",
+   "bank": "theory",
+   "section": "Quantization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 493,
+   "text": "What is model quantization and why is it important for deployment?"
+  },
+  {
+   "id": "theory-165",
+   "bank": "theory",
+   "section": "Quantization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 495,
+   "text": "Compare INT8, INT4, GPTQ, AWQ, and GGUF quantization methods."
+  },
+  {
+   "id": "theory-166",
+   "bank": "theory",
+   "section": "Quantization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 497,
+   "text": "What is the quality-cost trade-off of quantization? When is INT4 acceptable?"
+  },
+  {
+   "id": "theory-167",
+   "bank": "theory",
+   "section": "Training Signals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 501,
+   "text": "How do you monitor training of a fine-tuning run? What signals indicate problems?"
+  },
+  {
+   "id": "theory-168",
+   "bank": "theory",
+   "section": "Training Signals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 503,
+   "text": "What is catastrophic forgetting and how do you prevent it?"
+  },
+  {
+   "id": "theory-169",
+   "bank": "theory",
+   "section": "Training Signals",
+   "competency": "B",
+   "file": "interview/questions/01-theory.md",
+   "line": 505,
+   "text": "How do you evaluate a fine-tuned model against the base model?"
+  },
+  {
+   "id": "theory-170",
+   "bank": "theory",
+   "section": "Math Problem Design",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 509,
+   "text": "How do you design training data for mathematical reasoning?"
+  },
+  {
+   "id": "theory-171",
+   "bank": "theory",
+   "section": "Math Problem Design",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 511,
+   "text": "What is the difference between process reward models and outcome reward models?"
+  },
+  {
+   "id": "theory-172",
+   "bank": "theory",
+   "section": "Math Problem Design",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 513,
+   "text": "How do chain-of-thought and reasoning models change training data requirements?"
+  },
+  {
+   "id": "theory-173",
+   "bank": "theory",
+   "section": "Transformers and Self-Attention",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 521,
+   "text": "Explain the transformer architecture. Why did it replace RNNs and LSTMs?"
+  },
+  {
+   "id": "theory-174",
+   "bank": "theory",
+   "section": "Transformers and Self-Attention",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 523,
+   "text": "How does self-attention work? Walk through the Q, K, V computation."
+  },
+  {
+   "id": "theory-175",
+   "bank": "theory",
+   "section": "Transformers and Self-Attention",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 525,
+   "text": "What is multi-head attention and why is it important?"
+  },
+  {
+   "id": "theory-176",
+   "bank": "theory",
+   "section": "Transformers and Self-Attention",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 527,
+   "text": "What is the computational complexity of self-attention? How does it scale?"
+  },
+  {
+   "id": "theory-177",
+   "bank": "theory",
+   "section": "Encoder vs. Decoder",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 531,
+   "text": "What is the difference between encoder-only, decoder-only, and encoder-decoder models?"
+  },
+  {
+   "id": "theory-178",
+   "bank": "theory",
+   "section": "Encoder vs. Decoder",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 533,
+   "text": "Why have decoder-only models (GPT, Claude, Llama) become dominant?"
+  },
+  {
+   "id": "theory-179",
+   "bank": "theory",
+   "section": "Encoder vs. Decoder",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 535,
+   "text": "When would you still use an encoder-only model (BERT-style)?"
+  },
+  {
+   "id": "theory-180",
+   "bank": "theory",
+   "section": "KV Cache",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 539,
+   "text": "What is the KV cache and why is it critical for inference efficiency?"
+  },
+  {
+   "id": "theory-181",
+   "bank": "theory",
+   "section": "KV Cache",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 541,
+   "text": "How does KV caching work across multiple tokens and turns?"
+  },
+  {
+   "id": "theory-182",
+   "bank": "theory",
+   "section": "KV Cache",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 543,
+   "text": "What is PagedAttention and how does it improve memory efficiency? [^6]"
+  },
+  {
+   "id": "theory-183",
+   "bank": "theory",
+   "section": "KV Cache",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 545,
+   "text": "How do you handle KV cache for very long sequences?"
+  },
+  {
+   "id": "theory-184",
+   "bank": "theory",
+   "section": "Mixture of Experts (MoE)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 549,
+   "text": "What is Mixture of Experts and how does it work?"
+  },
+  {
+   "id": "theory-185",
+   "bank": "theory",
+   "section": "Mixture of Experts (MoE)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 551,
+   "text": "Why have MoE models (Mixtral, GPT-4, DeepSeek) become popular?"
+  },
+  {
+   "id": "theory-186",
+   "bank": "theory",
+   "section": "Mixture of Experts (MoE)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 553,
+   "text": "What are the trade-offs of MoE? (training efficiency vs. inference complexity, load balancing)"
+  },
+  {
+   "id": "theory-187",
+   "bank": "theory",
+   "section": "Mixture of Experts (MoE)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 555,
+   "text": "How does expert routing work and why is it a challenging optimization problem?"
+  },
+  {
+   "id": "theory-188",
+   "bank": "theory",
+   "section": "Tokenization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 559,
+   "text": "How does tokenization work? BPE, WordPiece, SentencePiece, Unigram?"
+  },
+  {
+   "id": "theory-189",
+   "bank": "theory",
+   "section": "Tokenization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 561,
+   "text": "Why does tokenization matter for multilingual models and code generation?"
+  },
+  {
+   "id": "theory-190",
+   "bank": "theory",
+   "section": "Tokenization",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 563,
+   "text": "What are \"tokenization artifacts\" and how do they affect model behavior?"
+  },
+  {
+   "id": "theory-191",
+   "bank": "theory",
+   "section": "Reasoning Models",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 567,
+   "text": "What are reasoning models (o1, o3, DeepSeek-R1) and how do they differ from standard LLMs?"
+  },
+  {
+   "id": "theory-192",
+   "bank": "theory",
+   "section": "Reasoning Models",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 569,
+   "text": "What is chain-of-thought and how does it emerge during training?"
+  },
+  {
+   "id": "theory-193",
+   "bank": "theory",
+   "section": "Reasoning Models",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 571,
+   "text": "How do reasoning models affect evaluation and deployment? (longer generation, higher cost, latency trade-offs)"
+  },
+  {
+   "id": "theory-194",
+   "bank": "theory",
+   "section": "Reasoning Models",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 573,
+   "text": "What is test-time compute and why does it matter?"
+  },
+  {
+   "id": "theory-195",
+   "bank": "theory",
+   "section": "What Is MCP",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 583,
+   "text": "What is the Model Context Protocol and what problem does it solve?"
+  },
+  {
+   "id": "theory-196",
+   "bank": "theory",
+   "section": "What Is MCP",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 585,
+   "text": "How does MCP standardize the way LLMs connect to external tools and data sources?"
+  },
+  {
+   "id": "theory-197",
+   "bank": "theory",
+   "section": "What Is MCP",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 587,
+   "text": "Why did Anthropic open-source MCP and what has the adoption looked like? [^7]"
+  },
+  {
+   "id": "theory-198",
+   "bank": "theory",
+   "section": "How MCP Servers Work",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 591,
+   "text": "Explain the MCP client-server architecture."
+  },
+  {
+   "id": "theory-199",
+   "bank": "theory",
+   "section": "How MCP Servers Work",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 593,
+   "text": "What are MCP resources, tools, and prompts? How do they differ?"
+  },
+  {
+   "id": "theory-200",
+   "bank": "theory",
+   "section": "How MCP Servers Work",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 595,
+   "text": "How do you build an MCP server? Walk through the setup process."
+  },
+  {
+   "id": "theory-201",
+   "bank": "theory",
+   "section": "How MCP Servers Work",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 597,
+   "text": "What are the security considerations for MCP servers? (authentication, authorization, data exposure)"
+  },
+  {
+   "id": "theory-202",
+   "bank": "theory",
+   "section": "A2A Protocol",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 601,
+   "text": "What is the Agent-to-Agent (A2A) protocol and how does it complement MCP?"
+  },
+  {
+   "id": "theory-203",
+   "bank": "theory",
+   "section": "A2A Protocol",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 603,
+   "text": "How do agents discover each other and negotiate capabilities?"
+  },
+  {
+   "id": "theory-204",
+   "bank": "theory",
+   "section": "A2A Protocol",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 605,
+   "text": "What are the challenges of agent-to-agent communication? (trust, verification, error handling)"
+  },
+  {
+   "id": "theory-205",
+   "bank": "theory",
+   "section": "A2A Protocol",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 607,
+   "text": "How does A2A differ from existing orchestration frameworks like LangGraph or CrewAI?"
+  },
+  {
+   "id": "theory-206",
+   "bank": "theory",
+   "section": "Tool Discovery",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 611,
+   "text": "How does tool discovery work in MCP? How does an LLM know what tools are available?"
+  },
+  {
+   "id": "theory-207",
+   "bank": "theory",
+   "section": "Tool Discovery",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 613,
+   "text": "What is the role of tool descriptions in MCP and why do they matter for reliability?"
+  },
+  {
+   "id": "theory-208",
+   "bank": "theory",
+   "section": "Tool Discovery",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 615,
+   "text": "How do you version MCP tools without breaking existing clients?"
+  },
+  {
+   "id": "theory-209",
+   "bank": "theory",
+   "section": "Agent Communication",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 619,
+   "text": "What patterns exist for multi-agent communication? (hub-and-spoke, peer-to-peer, hierarchical)"
+  },
+  {
+   "id": "theory-210",
+   "bank": "theory",
+   "section": "Agent Communication",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 621,
+   "text": "How do you handle partial failures in multi-agent systems?"
+  },
+  {
+   "id": "theory-211",
+   "bank": "theory",
+   "section": "Agent Communication",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 623,
+   "text": "What is \"agent orchestration\" and what are the trade-offs between centralized and decentralized orchestration?"
+  },
+  {
+   "id": "theory-212",
+   "bank": "theory",
+   "section": "Function Calling & Tool Use (Core Mechanics)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 627,
+   "text": "What is function calling, and how does it actually work under the hood?"
+  },
+  {
+   "id": "theory-213",
+   "bank": "theory",
+   "section": "Function Calling & Tool Use (Core Mechanics)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 629,
+   "text": "How do you define a good tool schema? What makes tool descriptions reliable?"
+  },
+  {
+   "id": "theory-214",
+   "bank": "theory",
+   "section": "Function Calling & Tool Use (Core Mechanics)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 631,
+   "text": "What is the difference between parallel tool calls and sequential tool calls, and when do you use each?"
+  },
+  {
+   "id": "theory-215",
+   "bank": "theory",
+   "section": "Function Calling & Tool Use (Core Mechanics)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 633,
+   "text": "How do you handle tool call errors and retries without corrupting the conversation?"
+  },
+  {
+   "id": "theory-216",
+   "bank": "theory",
+   "section": "Multimodal LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 637,
+   "text": "How do multimodal models like GPT-4o or Gemini process images alongside text?"
+  },
+  {
+   "id": "theory-217",
+   "bank": "theory",
+   "section": "Multimodal LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 639,
+   "text": "What are the differences between a multimodal model and a vision-language model (VLM)?"
+  },
+  {
+   "id": "theory-218",
+   "bank": "theory",
+   "section": "Multimodal LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 641,
+   "text": "When would you use a multimodal model versus a specialized pipeline (OCR + text LLM, or a CNN classifier)?"
+  },
+  {
+   "id": "theory-219",
+   "bank": "theory",
+   "section": "Multimodal LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 643,
+   "text": "How do you evaluate a multimodal system, and what fails first?"
+  },
+  {
+   "id": "theory-220",
+   "bank": "theory",
+   "section": "On-Device & Local LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 647,
+   "text": "When does it make sense to run an LLM on-device instead of calling an API?"
+  },
+  {
+   "id": "theory-221",
+   "bank": "theory",
+   "section": "On-Device & Local LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 649,
+   "text": "What model families and sizes are practical for local deployment in 2026?"
+  },
+  {
+   "id": "theory-222",
+   "bank": "theory",
+   "section": "On-Device & Local LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 651,
+   "text": "How do you decide the quantization level for a local model, and what quality loss should you expect?"
+  },
+  {
+   "id": "theory-223",
+   "bank": "theory",
+   "section": "On-Device & Local LLMs",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 653,
+   "text": "What are the unique production concerns for on-device inference?"
+  },
+  {
+   "id": "theory-224",
+   "bank": "theory",
+   "section": "Voice & Speech AI",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 657,
+   "text": "Walk through the architecture of a production voice assistant built on LLMs."
+  },
+  {
+   "id": "theory-225",
+   "bank": "theory",
+   "section": "Voice & Speech AI",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 659,
+   "text": "How do you handle barge-in (interruptions) and turn-taking in a voice agent?"
+  },
+  {
+   "id": "theory-226",
+   "bank": "theory",
+   "section": "Voice & Speech AI",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 661,
+   "text": "What are the trade-offs between cloud speech APIs and open-source speech models?"
+  },
+  {
+   "id": "theory-227",
+   "bank": "theory",
+   "section": "Voice & Speech AI",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 663,
+   "text": "How do you evaluate a voice agent before shipping?"
+  },
+  {
+   "id": "theory-228",
+   "bank": "theory",
+   "section": "Structured Output & Schema Reliability",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 667,
+   "text": "How do you get an LLM to reliably emit valid JSON, and what are the failure modes?"
+  },
+  {
+   "id": "theory-229",
+   "bank": "theory",
+   "section": "Structured Output & Schema Reliability",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 669,
+   "text": "What's the difference between JSON mode, function calling, and structured outputs?"
+  },
+  {
+   "id": "theory-230",
+   "bank": "theory",
+   "section": "Structured Output & Schema Reliability",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 671,
+   "text": "How do you handle nested or recursive schemas with LLMs?"
+  },
+  {
+   "id": "theory-231",
+   "bank": "theory",
+   "section": "Structured Output & Schema Reliability",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 673,
+   "text": "When the model must produce structured output, how do you design the schema for reliability?"
+  },
+  {
+   "id": "theory-232",
+   "bank": "theory",
+   "section": "Inference Serving & Latency",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 677,
+   "text": "What is the KV cache and why is it central to LLM inference performance?"
+  },
+  {
+   "id": "theory-233",
+   "bank": "theory",
+   "section": "Inference Serving & Latency",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 679,
+   "text": "Explain continuous batching. Why does it improve GPU utilization over static batching?"
+  },
+  {
+   "id": "theory-234",
+   "bank": "theory",
+   "section": "Inference Serving & Latency",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 681,
+   "text": "What is speculative decoding, and when would you use it?"
+  },
+  {
+   "id": "theory-235",
+   "bank": "theory",
+   "section": "Inference Serving & Latency",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 683,
+   "text": "How do you reduce time-to-first-token (TTFT) in production?"
+  },
+  {
+   "id": "theory-236",
+   "bank": "theory",
+   "section": "Embeddings & Vector Search (Depth)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 687,
+   "text": "How do you choose an embedding model for a RAG system, and what should you benchmark?"
+  },
+  {
+   "id": "theory-237",
+   "bank": "theory",
+   "section": "Embeddings & Vector Search (Depth)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 689,
+   "text": "Explain HNSW. Why has it become the default ANN index?"
+  },
+  {
+   "id": "theory-238",
+   "bank": "theory",
+   "section": "Embeddings & Vector Search (Depth)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 691,
+   "text": "What is quantization for vectors (scalar vs binary vs PQ), and how do you pick?"
+  },
+  {
+   "id": "theory-239",
+   "bank": "theory",
+   "section": "Embeddings & Vector Search (Depth)",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 693,
+   "text": "What are the failure modes of vector search that people discover in production?"
+  },
+  {
+   "id": "theory-240",
+   "bank": "theory",
+   "section": "Prompt Injection & Jailbreaks (Depth)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 697,
+   "text": "What's the difference between direct and indirect prompt injection?"
+  },
+  {
+   "id": "theory-241",
+   "bank": "theory",
+   "section": "Prompt Injection & Jailbreaks (Depth)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 699,
+   "text": "Walk through a layered defense against prompt injection. What does each layer actually buy you?"
+  },
+  {
+   "id": "theory-242",
+   "bank": "theory",
+   "section": "Prompt Injection & Jailbreaks (Depth)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 701,
+   "text": "What is a jailbreak, and how does it differ from prompt injection?"
+  },
+  {
+   "id": "theory-243",
+   "bank": "theory",
+   "section": "Prompt Injection & Jailbreaks (Depth)",
+   "competency": "D",
+   "file": "interview/questions/01-theory.md",
+   "line": 703,
+   "text": "What is an LLM supply-chain attack via tool/prompt marketplaces?"
+  },
+  {
+   "id": "theory-244",
+   "bank": "theory",
+   "section": "LLM-as-a-Judge (Depth)",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 707,
+   "text": "What are the standard LLM-as-a-judge patterns, and when does each apply?"
+  },
+  {
+   "id": "theory-245",
+   "bank": "theory",
+   "section": "LLM-as-a-Judge (Depth)",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 709,
+   "text": "What biases do LLM judges have, and how do you mitigate them?"
+  },
+  {
+   "id": "theory-246",
+   "bank": "theory",
+   "section": "LLM-as-a-Judge (Depth)",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 711,
+   "text": "How do you build a production evaluation harness around LLM-as-a-judge?"
+  },
+  {
+   "id": "theory-247",
+   "bank": "theory",
+   "section": "LLM-as-a-Judge (Depth)",
+   "competency": "E",
+   "file": "interview/questions/01-theory.md",
+   "line": 713,
+   "text": "When is LLM-as-a-judge the wrong tool?"
+  },
+  {
+   "id": "theory-248",
+   "bank": "theory",
+   "section": "Reasoning Models in Production",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 717,
+   "text": "How do reasoning models change cost and latency economics compared to standard models?"
+  },
+  {
+   "id": "theory-249",
+   "bank": "theory",
+   "section": "Reasoning Models in Production",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 719,
+   "text": "When should you use a reasoning model, and when is it a waste?"
+  },
+  {
+   "id": "theory-250",
+   "bank": "theory",
+   "section": "Reasoning Models in Production",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 721,
+   "text": "How do you evaluate and debug reasoning models differently from standard models?"
+  },
+  {
+   "id": "theory-251",
+   "bank": "theory",
+   "section": "Reasoning Models in Production",
+   "competency": "C",
+   "file": "interview/questions/01-theory.md",
+   "line": 723,
+   "text": "What prompt differences matter for reasoning models?"
+  },
+  {
+   "id": "theory-252",
+   "bank": "theory",
+   "section": "Batch APIs & Cost Engineering",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 727,
+   "text": "What are batch APIs, and when do they make sense?"
+  },
+  {
+   "id": "theory-253",
+   "bank": "theory",
+   "section": "Batch APIs & Cost Engineering",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 729,
+   "text": "Name the practical levers to cut LLM costs in production, in order of impact."
+  },
+  {
+   "id": "theory-254",
+   "bank": "theory",
+   "section": "Batch APIs & Cost Engineering",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 731,
+   "text": "How does prompt caching work, and how do you design prompts to maximize cache hits?"
+  },
+  {
+   "id": "theory-255",
+   "bank": "theory",
+   "section": "Batch APIs & Cost Engineering",
+   "competency": "F",
+   "file": "interview/questions/01-theory.md",
+   "line": 733,
+   "text": "How do you build a cost model for an AI feature before building it?"
+  },
+  {
+   "id": "theory-256",
+   "bank": "theory",
+   "section": "Hallucination: Root Causes & Mitigations (Depth)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 737,
+   "text": "Why do LLMs hallucinate? Give the mechanistic explanations."
+  },
+  {
+   "id": "theory-257",
+   "bank": "theory",
+   "section": "Hallucination: Root Causes & Mitigations (Depth)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 739,
+   "text": "Which mitigations actually reduce hallucination, and by how much?"
+  },
+  {
+   "id": "theory-258",
+   "bank": "theory",
+   "section": "Hallucination: Root Causes & Mitigations (Depth)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 741,
+   "text": "How do you measure hallucination rate in a deployed system?"
+  },
+  {
+   "id": "theory-259",
+   "bank": "theory",
+   "section": "Hallucination: Root Causes & Mitigations (Depth)",
+   "competency": "B/C (general theory)",
+   "file": "interview/questions/01-theory.md",
+   "line": 743,
+   "text": "What is the RAG Triad, and how does it fit into hallucination control?"
+  },
+  {
+   "id": "coding-001",
+   "bank": "coding",
+   "section": "Most Common DSA Topics for AI Engineers",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 40,
+   "text": "**Arrays & Hashing** — \"Count token frequencies across a corpus\""
+  },
+  {
+   "id": "coding-002",
+   "bank": "coding",
+   "section": "Most Common DSA Topics for AI Engineers",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 43,
+   "text": "**Strings** — \"Implement a basic BPE tokenizer\""
+  },
+  {
+   "id": "coding-003",
+   "bank": "coding",
+   "section": "Most Common DSA Topics for AI Engineers",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 46,
+   "text": "**Trees & Graphs** — \"Find the shortest path in a tool dependency graph\""
+  },
+  {
+   "id": "coding-004",
+   "bank": "coding",
+   "section": "Most Common DSA Topics for AI Engineers",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 49,
+   "text": "**Heaps & Priority Queues** — \"Return top-k similar documents by embedding distance\""
+  },
+  {
+   "id": "coding-005",
+   "bank": "coding",
+   "section": "Most Common DSA Topics for AI Engineers",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 52,
+   "text": "**Dynamic Programming** — Standard LeetCode problems"
+  },
+  {
+   "id": "coding-006",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 77,
+   "text": "Implement self-attention from scratch in PyTorch."
+  },
+  {
+   "id": "coding-007",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 80,
+   "text": "Implement multi-head attention from scratch in PyTorch."
+  },
+  {
+   "id": "coding-008",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 83,
+   "text": "Implement a LoRA adapter from scratch in PyTorch."
+  },
+  {
+   "id": "coding-009",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 86,
+   "text": "Implement a KV cache for autoregressive transformer inference."
+  },
+  {
+   "id": "coding-010",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 89,
+   "text": "Implement a simple autograd engine from scratch."
+  },
+  {
+   "id": "coding-011",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 92,
+   "text": "Implement an embedding layer from scratch in PyTorch."
+  },
+  {
+   "id": "coding-012",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 95,
+   "text": "Implement a tokenizer (BPE) from scratch."
+  },
+  {
+   "id": "coding-013",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 98,
+   "text": "Implement cosine similarity search from scratch."
+  },
+  {
+   "id": "coding-014",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 101,
+   "text": "Implement temperature sampling from scratch."
+  },
+  {
+   "id": "coding-015",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 104,
+   "text": "Implement beam search from scratch."
+  },
+  {
+   "id": "coding-016",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 107,
+   "text": "Implement a simple RAG pipeline from scratch."
+  },
+  {
+   "id": "coding-017",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 110,
+   "text": "Implement a tool-calling parser from scratch."
+  },
+  {
+   "id": "coding-018",
+   "bank": "coding",
+   "section": "Common From-Scratch Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 113,
+   "text": "Implement async SSE streaming with an abort handler."
+  },
+  {
+   "id": "coding-019",
+   "bank": "coding",
+   "section": "Common AI Coding Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 163,
+   "text": "**Build a RAG pipeline**: Given a set of documents, implement retrieval + generation with citations"
+  },
+  {
+   "id": "coding-020",
+   "bank": "coding",
+   "section": "Common AI Coding Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 166,
+   "text": "**Build a tool-calling agent**: Implement an agent that can use 2–3 tools to answer queries"
+  },
+  {
+   "id": "coding-021",
+   "bank": "coding",
+   "section": "Common AI Coding Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 169,
+   "text": "**Build an evaluation pipeline**: Given a set of model outputs, implement automatic evaluation"
+  },
+  {
+   "id": "coding-022",
+   "bank": "coding",
+   "section": "Common AI Coding Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 172,
+   "text": "**Implement guardrails**: Add input/output filtering to an existing LLM pipeline"
+  },
+  {
+   "id": "coding-023",
+   "bank": "coding",
+   "section": "Common AI Coding Questions",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 175,
+   "text": "**Build a semantic cache**: Implement a cache that returns semantically similar responses"
+  },
+  {
+   "id": "coding-024",
+   "bank": "coding",
+   "section": "Example Review Task",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 336,
+   "text": "Implement retry with exponential backoff and jitter around a rate-limited LLM API call."
+  },
+  {
+   "id": "coding-025",
+   "bank": "coding",
+   "section": "Example Review Task",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 340,
+   "text": "Implement a token-bucket rate limiter for a multi-tenant LLM gateway."
+  },
+  {
+   "id": "coding-026",
+   "bank": "coding",
+   "section": "Example Review Task",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 344,
+   "text": "Implement a context-window budgeter that trims a conversation to fit a token limit."
+  },
+  {
+   "id": "coding-027",
+   "bank": "coding",
+   "section": "Example Review Task",
+   "competency": "A/D/F",
+   "file": "interview/questions/02-coding.md",
+   "line": 348,
+   "text": "Implement a circuit breaker around an LLM provider so one outage doesn't stall every request."
+  },
+  {
+   "id": "project-deep-dive-001",
+   "bank": "project-deep-dive",
+   "section": "Architecture Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 54,
+   "text": "\"Why did you choose this architecture over [alternative]?\""
+  },
+  {
+   "id": "project-deep-dive-002",
+   "bank": "project-deep-dive",
+   "section": "Architecture Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 56,
+   "text": "\"What would change if you needed to handle 10x the traffic?\""
+  },
+  {
+   "id": "project-deep-dive-003",
+   "bank": "project-deep-dive",
+   "section": "Architecture Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 58,
+   "text": "\"How would you extend this to support [new requirement]?\""
+  },
+  {
+   "id": "project-deep-dive-004",
+   "bank": "project-deep-dive",
+   "section": "Architecture Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 60,
+   "text": "\"Draw the architecture on the whiteboard and walk me through it.\""
+  },
+  {
+   "id": "project-deep-dive-005",
+   "bank": "project-deep-dive",
+   "section": "Technical Depth Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 64,
+   "text": "\"How does the retrieval component actually work?\""
+  },
+  {
+   "id": "project-deep-dive-006",
+   "bank": "project-deep-dive",
+   "section": "Technical Depth Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 66,
+   "text": "\"What embedding model did you use and why?\""
+  },
+  {
+   "id": "project-deep-dive-007",
+   "bank": "project-deep-dive",
+   "section": "Technical Depth Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 68,
+   "text": "\"How did you handle the context window limit?\""
+  },
+  {
+   "id": "project-deep-dive-008",
+   "bank": "project-deep-dive",
+   "section": "Technical Depth Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 70,
+   "text": "\"Walk me through what happens when a user submits this query.\""
+  },
+  {
+   "id": "project-deep-dive-009",
+   "bank": "project-deep-dive",
+   "section": "Failure and Edge Cases",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 74,
+   "text": "\"What broke in production?\""
+  },
+  {
+   "id": "project-deep-dive-010",
+   "bank": "project-deep-dive",
+   "section": "Failure and Edge Cases",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 76,
+   "text": "\"What's the biggest failure you've had with this system?\""
+  },
+  {
+   "id": "project-deep-dive-011",
+   "bank": "project-deep-dive",
+   "section": "Failure and Edge Cases",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 78,
+   "text": "\"How did you handle [specific edge case]?\""
+  },
+  {
+   "id": "project-deep-dive-012",
+   "bank": "project-deep-dive",
+   "section": "Failure and Edge Cases",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 80,
+   "text": "\"What happens when the LLM returns garbage?\""
+  },
+  {
+   "id": "project-deep-dive-013",
+   "bank": "project-deep-dive",
+   "section": "Scaling Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 84,
+   "text": "\"How would you scale this to millions of users?\""
+  },
+  {
+   "id": "project-deep-dive-014",
+   "bank": "project-deep-dive",
+   "section": "Scaling Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 86,
+   "text": "\"What's the cost per query? How would you reduce it?\""
+  },
+  {
+   "id": "project-deep-dive-015",
+   "bank": "project-deep-dive",
+   "section": "Scaling Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 88,
+   "text": "\"How would you handle real-time updates to the document corpus?\""
+  },
+  {
+   "id": "project-deep-dive-016",
+   "bank": "project-deep-dive",
+   "section": "Scaling Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 90,
+   "text": "\"What's the bottleneck in this system?\""
+  },
+  {
+   "id": "project-deep-dive-017",
+   "bank": "project-deep-dive",
+   "section": "Scaling Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 92,
+   "text": "\"How did you monitor prompt caching hit rate and TTFT (time-to-first-token) degradations?\""
+  },
+  {
+   "id": "project-deep-dive-018",
+   "bank": "project-deep-dive",
+   "section": "Data & Evaluation Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 96,
+   "text": "\"Walk me through your dataset — how was it built, and what's in it?\""
+  },
+  {
+   "id": "project-deep-dive-019",
+   "bank": "project-deep-dive",
+   "section": "Data & Evaluation Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 99,
+   "text": "\"How did you know your evaluation set wasn't biased toward what the system already does well?\""
+  },
+  {
+   "id": "project-deep-dive-020",
+   "bank": "project-deep-dive",
+   "section": "Data & Evaluation Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 102,
+   "text": "\"What was your label-noise story — how did you handle disagreements in ground truth?\""
+  },
+  {
+   "id": "project-deep-dive-021",
+   "bank": "project-deep-dive",
+   "section": "Agentic & Tool-Execution Probes (2026)",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 107,
+   "text": "\"How did you isolate and sandbox untrusted code executed by agents or tools (e.g. gVisor, Firecracker microVMs, Docker)?\""
+  },
+  {
+   "id": "project-deep-dive-022",
+   "bank": "project-deep-dive",
+   "section": "Agentic & Tool-Execution Probes (2026)",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 109,
+   "text": "\"What was your state-recovery mechanism when an agent got stuck in an infinite retry loop or hit a 429 rate limit mid-plan?\""
+  },
+  {
+   "id": "project-deep-dive-023",
+   "bank": "project-deep-dive",
+   "section": "Agentic & Tool-Execution Probes (2026)",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 111,
+   "text": "\"How did you handle human-in-the-loop approvals for sensitive actions without introducing unbounded async latency?\""
+  },
+  {
+   "id": "project-deep-dive-024",
+   "bank": "project-deep-dive",
+   "section": "Agentic & Tool-Execution Probes (2026)",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 113,
+   "text": "\"If your tools were exposed via Model Context Protocol (MCP), how did you handle authentication, permissions, and tool discovery?\""
+  },
+  {
+   "id": "project-deep-dive-025",
+   "bank": "project-deep-dive",
+   "section": "Reflection Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 117,
+   "text": "\"What would you change if you rebuilt this today?\""
+  },
+  {
+   "id": "project-deep-dive-026",
+   "bank": "project-deep-dive",
+   "section": "Reflection Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 119,
+   "text": "\"What did you learn from this project?\""
+  },
+  {
+   "id": "project-deep-dive-027",
+   "bank": "project-deep-dive",
+   "section": "Reflection Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 121,
+   "text": "\"What's the biggest technical debt in this system?\""
+  },
+  {
+   "id": "project-deep-dive-028",
+   "bank": "project-deep-dive",
+   "section": "Reflection Probes",
+   "competency": "H + E",
+   "file": "interview/questions/03-project-deep-dive.md",
+   "line": 123,
+   "text": "\"If you had 2 more weeks, what would you improve?\""
+  },
+  {
+   "id": "ai-system-design-001",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 72,
+   "text": "AI Chatbot for customer support"
+  },
+  {
+   "id": "ai-system-design-002",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 75,
+   "text": "Document Q&A / RAG system"
+  },
+  {
+   "id": "ai-system-design-003",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 78,
+   "text": "Enterprise GraphRAG Knowledge Graph"
+  },
+  {
+   "id": "ai-system-design-004",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 81,
+   "text": "AI co-pilot for coding"
+  },
+  {
+   "id": "ai-system-design-005",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 84,
+   "text": "MCP-Based Multi-Agent Developer Swarm"
+  },
+  {
+   "id": "ai-system-design-006",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 87,
+   "text": "Local SLM with Speculative Decoding"
+  },
+  {
+   "id": "ai-system-design-007",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 90,
+   "text": "Voice assistant with LLM"
+  },
+  {
+   "id": "ai-system-design-008",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 93,
+   "text": "Contract generation system"
+  },
+  {
+   "id": "ai-system-design-009",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 96,
+   "text": "AI-powered candidate sourcing"
+  },
+  {
+   "id": "ai-system-design-010",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 99,
+   "text": "Fraud detection with LLM"
+  },
+  {
+   "id": "ai-system-design-011",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 102,
+   "text": "Multi-agent workflow"
+  },
+  {
+   "id": "ai-system-design-012",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 105,
+   "text": "Content detection / moderation"
+  },
+  {
+   "id": "ai-system-design-013",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 108,
+   "text": "Unified query engine (text + SQL + code)"
+  },
+  {
+   "id": "ai-system-design-014",
+   "bank": "ai-system-design",
+   "section": "Core AI System Design Questions",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 111,
+   "text": "Perplexity-like search engine"
+  },
+  {
+   "id": "ai-system-design-015",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 129,
+   "text": "Real-time vs. batch inference pipeline"
+  },
+  {
+   "id": "ai-system-design-016",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 132,
+   "text": "Data ingestion for AI (ETL)"
+  },
+  {
+   "id": "ai-system-design-017",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 135,
+   "text": "Image generation pipeline"
+  },
+  {
+   "id": "ai-system-design-018",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 138,
+   "text": "GPU job queue for model training"
+  },
+  {
+   "id": "ai-system-design-019",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 141,
+   "text": "Model deployment and versioning"
+  },
+  {
+   "id": "ai-system-design-020",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 144,
+   "text": "Feature store for AI"
+  },
+  {
+   "id": "ai-system-design-021",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 147,
+   "text": "Multi-tenant LLM gateway (internal platform)"
+  },
+  {
+   "id": "ai-system-design-022",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 151,
+   "text": "Evaluation platform for AI features (CI for models and prompts)"
+  },
+  {
+   "id": "ai-system-design-023",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 155,
+   "text": "Web-browsing agent (search + read + act on the open web)"
+  },
+  {
+   "id": "ai-system-design-024",
+   "bank": "ai-system-design",
+   "section": "Near-AI Systems",
+   "competency": "D/F/G",
+   "file": "interview/questions/04-ai-system-design.md",
+   "line": 159,
+   "text": "Email triage assistant (draft replies, labels, scheduling)"
+  },
+  {
+   "id": "behavioral-001",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 25,
+   "text": "\"What attracted you to this company/role specifically?\""
+  },
+  {
+   "id": "behavioral-002",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 28,
+   "text": "\"How do you stay current with the fast-moving AI landscape?\""
+  },
+  {
+   "id": "behavioral-003",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 31,
+   "text": "\"Describe a time when you had to make a decision with incomplete information.\""
+  },
+  {
+   "id": "behavioral-004",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 34,
+   "text": "\"What's your approach to building trust with teammates who aren't AI experts?\""
+  },
+  {
+   "id": "behavioral-005",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 37,
+   "text": "\"How do you balance shipping quickly with building responsibly?\""
+  },
+  {
+   "id": "behavioral-006",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 40,
+   "text": "\"What does responsible AI mean to you in practice?\""
+  },
+  {
+   "id": "behavioral-007",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 43,
+   "text": "\"Tell me about a time you advocated for a user-centric approach when the team was focused on technical metrics.\""
+  },
+  {
+   "id": "behavioral-008",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 52,
+   "text": "\"Tell me about a time you led a technical initiative without being asked.\""
+  },
+  {
+   "id": "behavioral-009",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 55,
+   "text": "\"Describe a situation where you had to influence a decision without formal authority.\""
+  },
+  {
+   "id": "behavioral-010",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 58,
+   "text": "\"How have you mentored or upskilled teammates on AI topics?\""
+  },
+  {
+   "id": "behavioral-011",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 61,
+   "text": "\"Tell me about a time you pushed back on a requirement that you thought was technically infeasible or ethically problematic.\""
+  },
+  {
+   "id": "behavioral-012",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 64,
+   "text": "\"Describe a time when you took ownership of a production incident. What was the outcome?\""
+  },
+  {
+   "id": "behavioral-013",
+   "bank": "behavioral",
+   "section": null,
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 67,
+   "text": "\"How do you decide what to build vs. what to buy vs. what to skip?\""
+  },
+  {
+   "id": "behavioral-014",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 99,
+   "text": "\"Tell me about a time when an AI system you built behaved unexpectedly in production. How did you diagnose and fix it?\""
+  },
+  {
+   "id": "behavioral-015",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 102,
+   "text": "\"Describe a situation where you had to make a decision without enough data. What did you do?\""
+  },
+  {
+   "id": "behavioral-016",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 105,
+   "text": "\"How do you approach problems where there's no clear 'right' answer? (e.g., model selection, prompt design)\""
+  },
+  {
+   "id": "behavioral-017",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 108,
+   "text": "\"Tell me about a time when the requirements for an AI feature were vague. How did you clarify and move forward?\""
+  },
+  {
+   "id": "behavioral-018",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 111,
+   "text": "\"How do you handle situations where different stakeholders have conflicting requirements for an AI system?\""
+  },
+  {
+   "id": "behavioral-019",
+   "bank": "behavioral",
+   "section": "Amazon Leadership Principles (Common Framework)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 114,
+   "text": "\"Describe a time when you had to pivot from one approach to another mid-project. What triggered the change?\""
+  },
+  {
+   "id": "behavioral-020",
+   "bank": "behavioral",
+   "section": "Handling Model Failures",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 124,
+   "text": "\"Tell me about a time a model you deployed started producing bad outputs. What did you do?\""
+  },
+  {
+   "id": "behavioral-021",
+   "bank": "behavioral",
+   "section": "Handling Model Failures",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 127,
+   "text": "\"How have you handled a hallucination incident in production?\""
+  },
+  {
+   "id": "behavioral-022",
+   "bank": "behavioral",
+   "section": "Handling Model Failures",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 130,
+   "text": "\"Describe a time when a model update caused a regression. How did you detect and respond?\""
+  },
+  {
+   "id": "behavioral-023",
+   "bank": "behavioral",
+   "section": "Handling Model Failures",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 133,
+   "text": "\"What's your process for responding to a prompt injection attack on a live system?\""
+  },
+  {
+   "id": "behavioral-024",
+   "bank": "behavioral",
+   "section": "Autonomous Agent Safety & Incident Response (2026 Standard)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 137,
+   "text": "\"Tell me about a time an autonomous agent attempted an unintended destructive action (e.g., executing an unapproved API mutation, schema drop, or email blast). How did your human-in-the-loop guardrail"
+  },
+  {
+   "id": "behavioral-025",
+   "bank": "behavioral",
+   "section": "Autonomous Agent Safety & Incident Response (2026 Standard)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 140,
+   "text": "\"How do you conduct post-mortems when an agentic swarm experiences an uncontrolled recursion loop or token cost explosion?\""
+  },
+  {
+   "id": "behavioral-026",
+   "bank": "behavioral",
+   "section": "Autonomous Agent Safety & Incident Response (2026 Standard)",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 143,
+   "text": "\"How do you define service-level objectives (SLOs) and rollback criteria for non-deterministic AI features?\""
+  },
+  {
+   "id": "behavioral-027",
+   "bank": "behavioral",
+   "section": "Ethical Dilemmas",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 147,
+   "text": "\"Tell me about a time you identified a potential bias in an AI system you were building. What did you do?\""
+  },
+  {
+   "id": "behavioral-028",
+   "bank": "behavioral",
+   "section": "Ethical Dilemmas",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 150,
+   "text": "\"Have you ever refused to build something on ethical grounds? What was the situation?\""
+  },
+  {
+   "id": "behavioral-029",
+   "bank": "behavioral",
+   "section": "Ethical Dilemmas",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 153,
+   "text": "\"How do you handle requests to build AI features that could be misused?\""
+  },
+  {
+   "id": "behavioral-030",
+   "bank": "behavioral",
+   "section": "Ethical Dilemmas",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 156,
+   "text": "\"Describe a time when you had to balance business pressure with responsible AI practices.\""
+  },
+  {
+   "id": "behavioral-031",
+   "bank": "behavioral",
+   "section": "Stakeholder Communication About AI Limitations",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 160,
+   "text": "\"How do you explain LLM limitations to non-technical stakeholders?\""
+  },
+  {
+   "id": "behavioral-032",
+   "bank": "behavioral",
+   "section": "Stakeholder Communication About AI Limitations",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 163,
+   "text": "\"Tell me about a time you had to push back on unrealistic AI expectations from leadership.\""
+  },
+  {
+   "id": "behavioral-033",
+   "bank": "behavioral",
+   "section": "Stakeholder Communication About AI Limitations",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 166,
+   "text": "\"How do you set appropriate expectations about what AI can and cannot do?\""
+  },
+  {
+   "id": "behavioral-034",
+   "bank": "behavioral",
+   "section": "Stakeholder Communication About AI Limitations",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 169,
+   "text": "\"Describe a time when you had to communicate a production AI failure to executives.\""
+  },
+  {
+   "id": "behavioral-035",
+   "bank": "behavioral",
+   "section": "Stakeholder Communication About AI Limitations",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 172,
+   "text": "\"How do you explain the concept of hallucination to a product manager who wants guaranteed accuracy?\""
+  },
+  {
+   "id": "behavioral-036",
+   "bank": "behavioral",
+   "section": "Prioritization & Trade-offs Under Pressure",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 176,
+   "text": "\"Tell me about a time you had to choose between shipping fast and shipping safe with an AI feature. How did you decide?\""
+  },
+  {
+   "id": "behavioral-037",
+   "bank": "behavioral",
+   "section": "Prioritization & Trade-offs Under Pressure",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 179,
+   "text": "\"How do you decide what to evaluate deeply versus what to evaluate cheaply?\""
+  },
+  {
+   "id": "behavioral-038",
+   "bank": "behavioral",
+   "section": "Prioritization & Trade-offs Under Pressure",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 182,
+   "text": "\"Describe a time you had to say no to a feature request to protect system quality.\""
+  },
+  {
+   "id": "behavioral-039",
+   "bank": "behavioral",
+   "section": "Cross-Level Communication",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 187,
+   "text": "\"How do you present AI system performance to executives versus to engineers?\""
+  },
+  {
+   "id": "behavioral-040",
+   "bank": "behavioral",
+   "section": "Cross-Level Communication",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 190,
+   "text": "\"Tell me about a time a misunderstanding about AI capabilities caused a problem. How did you fix it?\""
+  },
+  {
+   "id": "behavioral-041",
+   "bank": "behavioral",
+   "section": "Working with AI Tools",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 195,
+   "text": "\"How do you use AI coding tools in your workflow? What's your verification process?\""
+  },
+  {
+   "id": "behavioral-042",
+   "bank": "behavioral",
+   "section": "Working with AI Tools",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 198,
+   "text": "\"Tell me about a time an AI tool gave you wrong output and how you caught it.\""
+  },
+  {
+   "id": "behavioral-043",
+   "bank": "behavioral",
+   "section": "Working with AI Tools",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 201,
+   "text": "\"How do you decide when to use AI assistance vs. doing something manually?\""
+  },
+  {
+   "id": "behavioral-044",
+   "bank": "behavioral",
+   "section": "Working with AI Tools",
+   "competency": "H",
+   "file": "interview/questions/05-behavioral.md",
+   "line": 204,
+   "text": "\"What's your approach to staying productive when the AI landscape shifts under you (new models, new frameworks)?\""
+  },
+  {
+   "id": "home-assignments-001",
+   "bank": "home-assignments",
+   "section": "RAG System Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 13,
+   "text": "Ingest a set of documents (PDFs, web pages, or a provided corpus)"
+  },
+  {
+   "id": "home-assignments-002",
+   "bank": "home-assignments",
+   "section": "RAG System Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 16,
+   "text": "Implement retrieval with semantic search (bonus: hybrid search)"
+  },
+  {
+   "id": "home-assignments-003",
+   "bank": "home-assignments",
+   "section": "RAG System Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 19,
+   "text": "Generate answers with citations"
+  },
+  {
+   "id": "home-assignments-004",
+   "bank": "home-assignments",
+   "section": "RAG System Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 22,
+   "text": "Evaluate quality (even a simple evaluation is better than none)"
+  },
+  {
+   "id": "home-assignments-005",
+   "bank": "home-assignments",
+   "section": "RAG System Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 25,
+   "text": "Handle edge cases (empty results, ambiguous queries, out-of-domain questions)"
+  },
+  {
+   "id": "home-assignments-006",
+   "bank": "home-assignments",
+   "section": "Agent Building Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 35,
+   "text": "Build an agent that can use 2–4 tools to accomplish tasks"
+  },
+  {
+   "id": "home-assignments-007",
+   "bank": "home-assignments",
+   "section": "Agent Building Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 38,
+   "text": "Implement error handling and retry logic"
+  },
+  {
+   "id": "home-assignments-008",
+   "bank": "home-assignments",
+   "section": "Agent Building Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 41,
+   "text": "Add guardrails for safety"
+  },
+  {
+   "id": "home-assignments-009",
+   "bank": "home-assignments",
+   "section": "Agent Building Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 44,
+   "text": "Handle multi-step reasoning"
+  },
+  {
+   "id": "home-assignments-010",
+   "bank": "home-assignments",
+   "section": "Agent Building Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 47,
+   "text": "Provide observability (logging, tracing)"
+  },
+  {
+   "id": "home-assignments-011",
+   "bank": "home-assignments",
+   "section": "Evaluation Framework Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 57,
+   "text": "Create a golden dataset"
+  },
+  {
+   "id": "home-assignments-012",
+   "bank": "home-assignments",
+   "section": "Evaluation Framework Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 60,
+   "text": "Implement evaluation metrics (faithfulness, relevance, coherence)"
+  },
+  {
+   "id": "home-assignments-013",
+   "bank": "home-assignments",
+   "section": "Evaluation Framework Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 63,
+   "text": "Build LLM-as-judge pipeline"
+  },
+  {
+   "id": "home-assignments-014",
+   "bank": "home-assignments",
+   "section": "Evaluation Framework Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 66,
+   "text": "Automate evaluation runs"
+  },
+  {
+   "id": "home-assignments-015",
+   "bank": "home-assignments",
+   "section": "Evaluation Framework Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 69,
+   "text": "Generate reports"
+  },
+  {
+   "id": "home-assignments-016",
+   "bank": "home-assignments",
+   "section": "Data Pipeline Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 79,
+   "text": "Ingest documents from multiple sources"
+  },
+  {
+   "id": "home-assignments-017",
+   "bank": "home-assignments",
+   "section": "Data Pipeline Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 82,
+   "text": "Parse, chunk, and embed"
+  },
+  {
+   "id": "home-assignments-018",
+   "bank": "home-assignments",
+   "section": "Data Pipeline Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 85,
+   "text": "Store in a vector database"
+  },
+  {
+   "id": "home-assignments-019",
+   "bank": "home-assignments",
+   "section": "Data Pipeline Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 88,
+   "text": "Handle updates and deletions"
+  },
+  {
+   "id": "home-assignments-020",
+   "bank": "home-assignments",
+   "section": "Data Pipeline Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 91,
+   "text": "Monitor pipeline health"
+  },
+  {
+   "id": "home-assignments-021",
+   "bank": "home-assignments",
+   "section": "Full-Stack AI App Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 101,
+   "text": "Build a complete AI application with frontend"
+  },
+  {
+   "id": "home-assignments-022",
+   "bank": "home-assignments",
+   "section": "Full-Stack AI App Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 104,
+   "text": "Implement user authentication"
+  },
+  {
+   "id": "home-assignments-023",
+   "bank": "home-assignments",
+   "section": "Full-Stack AI App Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 107,
+   "text": "Connect to LLM APIs"
+  },
+  {
+   "id": "home-assignments-024",
+   "bank": "home-assignments",
+   "section": "Full-Stack AI App Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 110,
+   "text": "Handle streaming responses"
+  },
+  {
+   "id": "home-assignments-025",
+   "bank": "home-assignments",
+   "section": "Full-Stack AI App Assignments",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 113,
+   "text": "Deploy or provide deployment instructions"
+  },
+  {
+   "id": "home-assignments-026",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 207,
+   "text": "Build an MCP server that connects to a mock API"
+  },
+  {
+   "id": "home-assignments-027",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 209,
+   "text": "Implement tool discovery and execution"
+  },
+  {
+   "id": "home-assignments-028",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 211,
+   "text": "Add error handling and logging"
+  },
+  {
+   "id": "home-assignments-029",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 216,
+   "text": "Build a multi-agent system that decomposes a task"
+  },
+  {
+   "id": "home-assignments-030",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 218,
+   "text": "Implement agent communication and coordination"
+  },
+  {
+   "id": "home-assignments-031",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 220,
+   "text": "Handle agent failures gracefully"
+  },
+  {
+   "id": "home-assignments-032",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 225,
+   "text": "Build an evaluation pipeline for a summarization system"
+  },
+  {
+   "id": "home-assignments-033",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 227,
+   "text": "Implement 3+ metrics (ROUGE, faithfulness, coherence)"
+  },
+  {
+   "id": "home-assignments-034",
+   "bank": "home-assignments",
+   "section": "Various Startups — Common Patterns",
+   "competency": "D/E",
+   "file": "interview/questions/06-home-assignments.md",
+   "line": 229,
+   "text": "Create a test dataset of 30+ examples"
+  }
+ ]
+}
