@@ -475,6 +475,8 @@ This is a 10/10 answer. It shows tool proficiency, critical thinking, and engine
 
 Start at 101; ship something real at every step.
 
+For interview defense of any of these (or your own builds), use the [project defense guides](project-defense-guides.md) — per-project decision ladders for the five built projects (link-verified December 2026) plus a reusable defense template.
+
 ### Advance through evidence
 
 Treat these links as project directions, not proof of deployed behavior. For each project, document dataset rights and provenance, a simpler baseline, a frozen evaluation protocol (see the [AI Evaluation section](../105_AI-Evaluation/README.md)), per-item failures, authorization boundaries, measured latency/cost and a recovery plan. Use real licensed records for factual measurements; label fixtures and simulated interactions as such.
