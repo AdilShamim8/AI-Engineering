@@ -4,6 +4,8 @@ Reviewed October 9, 2026. This is a review date, not a claim that the underlying
 
 ## What has been verified
 
+For interview routing, the [observed skills-to-curriculum mapping](skills-to-curriculum.md) connects the dataset's tag frequencies to where this repository teaches each skill (generated from `job-market-summary.json` by `tools/gen_skills_mapping.py`; latest scrape 2026-09-23).
+
 The job-posting analysis below was executed against a pinned checkout of the original field guide. The benchmark and protocol references were inspected at the commits in [sources.json](sources.json). Their model evaluations were **not** run here. A readable README or a published leaderboard does not verify a model's suitability for your product.
 
 | Evidence | Original publication or observation date | What it supports | What it does not support |
