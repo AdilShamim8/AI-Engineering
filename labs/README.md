@@ -1,6 +1,6 @@
 # Interview Coding Labs — Runnable, Tested, Honest
 
-> Added November 29, 2026. Fifteen executable labs covering the coding patterns AI engineering interviews actually test — each with a starter for the learner, a test suite that runs on any CPU, and a reference solution stored separately so you can practice before peeking. **Standard library only** (sklearn appears in one optional cross-check test): no API keys, no network, no GPU, no paid anything. Deterministic mocks stand in for model behavior, so every test result is reproducible.
+> Added November 29, 2026. Twenty executable labs covering the coding patterns AI engineering interviews actually test — each with a starter for the learner, a test suite that runs on any CPU, and a reference solution stored separately so you can practice before peeking. **Standard library only** (sklearn appears in one optional cross-check test): no API keys, no network, no GPU, no paid anything. Deterministic mocks stand in for model behavior, so every test result is reproducible.
 
 ## Why labs and not more questions
 
@@ -25,8 +25,13 @@ The banks ([theory](../interview/questions/01-theory.md), [coding](../interview/
 | 13 | [tool-calling](tool-calling/README.md) — propose→validate→execute→observe loop | D, G | 10/10 | [Deep-dive 4](../interview/questions/00-deep-dives.md) |
 | 14 | [model-routing](model-routing/README.md) — cheapest-adequate vs cascade, honest billing | F | 9/9 | [Deep-dive 5](../interview/questions/00-deep-dives.md) |
 | 15 | [llm-caching](llm-caching/README.md) — exact/semantic keys, TTL, tenancy | F | 9/9 | [Deep-dive 2](../interview/questions/00-deep-dives.md) |
+| 16 | [interview-drill-harness](interview-drill-harness/README.md) — the practice engine's structural guarantees | meta | 8/8 | [Drill harness](../interview/drill/README.md) |
+| 17 | [judge-calibration](judge-calibration/README.md) — TPR/TNR, undefined-not-zero, bootstrap CI | E | 8/8 | [Deep-dive 3](../interview/questions/00-deep-dives.md) |
+| 18 | [regression-gate](regression-gate/README.md) — weighted golden sets, merge verdicts, CI artifacts | E, F | 7/7 | [Deep-dive 3](../interview/questions/00-deep-dives.md) |
+| 19 | [observability-tracing](observability-tracing/README.md) — traces, percentiles, token cost, SLOs | F | 7/7 | [Deep-dive 5](../interview/questions/00-deep-dives.md) |
+| 20 | [injection-defense](injection-defense/README.md) — attack corpus vs. three layers, containment accounting | G | 7/7 | [Deep-dive 4](../interview/questions/00-deep-dives.md) |
 
-**117/117 tests passing** at last full run (`python3 labs/run_tests.py`).
+**154/154 tests passing** at last full run (`python3 labs/run_tests.py`).
 
 ## How to work a lab
 
