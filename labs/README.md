@@ -1,6 +1,6 @@
 # Interview Coding Labs — Runnable, Tested, Honest
 
-> Added November 29, 2026. Eight executable labs covering the coding patterns AI engineering interviews actually test — each with a starter for the learner, a test suite that runs on any CPU, and a reference solution stored separately so you can practice before peeking. **Standard library only** (sklearn appears in one optional cross-check test): no API keys, no network, no GPU, no paid anything. Deterministic mocks stand in for model behavior, so every test result is reproducible.
+> Added November 29, 2026. Fifteen executable labs covering the coding patterns AI engineering interviews actually test — each with a starter for the learner, a test suite that runs on any CPU, and a reference solution stored separately so you can practice before peeking. **Standard library only** (sklearn appears in one optional cross-check test): no API keys, no network, no GPU, no paid anything. Deterministic mocks stand in for model behavior, so every test result is reproducible.
 
 ## Why labs and not more questions
 
@@ -18,8 +18,15 @@ The banks ([theory](../interview/questions/01-theory.md), [coding](../interview/
 | 6 | [tool-authorization](tool-authorization/README.md) — the injection containment gate | G, F | 7/7 | [Deep-dive 4](../interview/questions/00-deep-dives.md) |
 | 7 | [retrieval-chunking](retrieval-chunking/README.md) — chunking, cosine ranking, recall@k | D, E | 8/8 | [Deep-dive 2](../interview/questions/00-deep-dives.md) |
 | 8 | [eval-failure-taxonomy](eval-failure-taxonomy/README.md) — open/axial coding, saturation | E | 7/7 | [Deep-dive 3](../interview/questions/00-deep-dives.md) |
+| 9 | [tokenizer-bpe](tokenizer-bpe/README.md) — BPE train/encode/decode, lossless tokens | C | 8/8 | [Deep-dive 1](../interview/questions/00-deep-dives.md) |
+| 10 | [gradient-descent](gradient-descent/README.md) — GD on linear regression, stability boundary | B | 8/8 | [Deep-dive 6](../interview/questions/00-deep-dives.md) |
+| 11 | [sampling-strategies](sampling-strategies/README.md) — greedy/temperature/top-k/top-p/min-p | C | 9/9 | [Deep-dive 5](../interview/questions/00-deep-dives.md) |
+| 12 | [structured-outputs](structured-outputs/README.md) — parse/validate/repair pipeline | D, F | 10/10 | [Deep-dive 2](../interview/questions/00-deep-dives.md) |
+| 13 | [tool-calling](tool-calling/README.md) — propose→validate→execute→observe loop | D, G | 10/10 | [Deep-dive 4](../interview/questions/00-deep-dives.md) |
+| 14 | [model-routing](model-routing/README.md) — cheapest-adequate vs cascade, honest billing | F | 9/9 | [Deep-dive 5](../interview/questions/00-deep-dives.md) |
+| 15 | [llm-caching](llm-caching/README.md) — exact/semantic keys, TTL, tenancy | F | 9/9 | [Deep-dive 2](../interview/questions/00-deep-dives.md) |
 
-**54/54 tests passing** at last full run (`python3 labs/run_tests.py`).
+**117/117 tests passing** at last full run (`python3 labs/run_tests.py`).
 
 ## How to work a lab
 
