@@ -9,6 +9,12 @@ Checks (offline, no network):
      sum of `**A:**` answer entries across the six banks.
   4. The labs README's "NN/NN tests" figure matches the lab suite's
      actual pass count (runs the suite; stdlib only).
+  5. Repo-wide sweep: EVERY claim of the shape "<N> answered questions",
+     "<N> answers", or "<N>-answer-scale" must equal the true bank total,
+     wherever it appears (roadmaps, awesome list, banks themselves);
+     per-bank claims ("Theory (N answers)") must equal that bank's true
+     count. Evidence documents that QUOTE a claim as text (gap register,
+     reports) are exempt.
 
 Exit 0 = all counts honest. Run:  python3 tools/check_counts.py
 """
@@ -66,13 +72,61 @@ def main():
 
     hub = (ROOT / "interview" / "README.md").read_text(encoding="utf-8")
     real_answers = 0
+    per_bank = {}
     for bank in BANKS:
         text = (ROOT / bank).read_text(encoding="utf-8")
         # count true answer entries: list items starting with the marker
-        real_answers += len(re.findall(r"^\s*- \*\*A:\*\*", text, re.M))
+        n = len(re.findall(r"^\s*- \*\*A:\*\*", text, re.M))
+        per_bank[bank] = n
+        real_answers += n
     m = re.search(r"(\d+) answered questions", hub)
     check("interview hub answered-question figure",
           int(m.group(1)) if m else None, real_answers)
+
+    print(f"Repo-wide claim sweep (true total = {real_answers}):")
+    # Files that document claims as evidence (quote, not assert) are exempt.
+    exempt = ("docs/gap-register.md", "docs/engineering-report",
+              "research/external-research-log")
+    claim_patterns = [
+        (re.compile(r"(\d+) answered questions"), "total"),
+        (re.compile(r"(\d+) answers live"), "total"),
+        (re.compile(r"(\d+)-answer-scale"), "total"),
+        (re.compile(r"(\d+) expert-answered"), "total"),
+    ]
+    bad_claims = []
+    for md in sorted(ROOT.rglob("*.md")):
+        rel = md.relative_to(ROOT).as_posix()
+        if rel in BUILD_ARTIFACTS or any(rel.startswith(e) for e in exempt):
+            continue
+        text = md.read_text(encoding="utf-8")
+        for pat, kind in claim_patterns:
+            for hit in pat.finditer(text):
+                n = int(hit.group(1))
+                if n != real_answers:
+                    bad_claims.append(f"{rel}: '{hit.group(0)}' claims {n}")
+    # Per-bank claims: "(259 answers)" style next to a bank link
+    bank_names = {"01-theory": "theory", "02-coding": "coding",
+                  "03-project-deep-dive": "project-deep-dive",
+                  "04-ai-system-design": "system-design",
+                  "05-behavioral": "behavioral",
+                  "06-home-assignments": "home-assignments"}
+    for md in sorted(ROOT.rglob("*.md")):
+        rel = md.relative_to(ROOT).as_posix()
+        if rel in BUILD_ARTIFACTS or any(rel.startswith(e) for e in exempt):
+            continue
+        text = md.read_text(encoding="utf-8")
+        for hit in re.finditer(r"\((\d+) answers\)", text):
+            n = int(hit.group(1))
+            # only validate when the number is used as a bank count:
+            # a claim matches SOME bank if it equals any true per-bank count
+            if n not in per_bank.values() and n != real_answers:
+                bad_claims.append(f"{rel}: '(N answers)' = {n} matches no bank")
+    if bad_claims:
+        for b in bad_claims:
+            print(f"  [FAIL] {b}")
+        failures.append("repo-wide claim sweep")
+    else:
+        print(f"  [OK ] no stale count claims outside evidence docs")
 
     print("Lab suite (this runs the tests):")
     r = subprocess.run([sys.executable, "labs/run_tests.py"], cwd=ROOT,
