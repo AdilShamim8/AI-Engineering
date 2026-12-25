@@ -7,7 +7,7 @@
 - **Active recall only.** Every day has closed-book retrieval questions — answer them *before* opening the linked lesson. Reading without retrieval is the illusion this schedule exists to break.
 - **Spaced review.** Days repeat earlier material at growing intervals (the ⏰ marks). Do the review *before* new material.
 - **Achievement criteria.** Each day ends with a falsifiable check. If you can't meet it, the day isn't done — repeat it before advancing; the schedule absorbs one repeat-week.
-- **Time budget:** ~2–3 hours/day (weekdays), ~4 (weekend days). All materials are free and local: [curriculum](../101_LLM-Literacy/README.md), [banks](../interview/02-questions.md), [labs](../labs/README.md), [mocks](../interview/11-mock-interviews.md).
+- **Time budget:** ~2–3 hours/day (weekdays), ~4 (weekend days). All materials are free and local: [curriculum](../101_LLM-Literacy/README.md), [banks](../interview/02-questions.md), [labs](../labs/README.md), [mocks](../interview/11-mock-interviews.md). Run every "closed-book" step through the [drill harness](../interview/drill/README.md) (`python3 interview/drill/drill.py session --competency X --n 5 --seed <new>`): it hides answers, times you, and reshuffles per seed.
 - **Scoring:** the 0–4 scale from the [mastery system](../interview/README.md#the-four-learning-modes); keep a one-line log per day: date, weakest question, tomorrow's review item.
 
 ---

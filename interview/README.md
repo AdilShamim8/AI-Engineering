@@ -7,7 +7,7 @@ Reviewed November 29, 2026. These materials combine preparation advice, engineer
 The interview section now works as a system, not a shelf. Enter by mode:
 
 - **Mode 1 · Learn** — read the [competency framework](00-competency-framework.md) (what interviews actually draw on, A–H, with explicit junior bars), then the [ten deep-dives](questions/00-deep-dives.md) — the highest-yield questions fully worked: intuition, a 30–90 second answer, math, wrong answers, trade-offs, follow-ups, scoring.
-- **Mode 2 · Practice** — answer **closed-book** before revealing: the [diagnostic](10-foundation-diagnostic.md) first (16 questions, ~20 minutes, routes your weaknesses), then the [six banks](02-questions.md) for your weak competencies only — banks are for answering, not reading.
+- **Mode 2 · Practice** — answer **closed-book** before revealing: the [diagnostic](10-foundation-diagnostic.md) first (16 questions, ~20 minutes, routes your weaknesses), then the [six banks](02-questions.md) for your weak competencies only — banks are for answering, not reading. Run practice sessions through the [drill harness](drill/README.md): it hides answers until you commit, times you, routes by competency, and reshuffles per seed so retests are honest.
 - **Mode 3 · Mock interview** — run the [eight rounds](11-mock-interviews.md) under time pressure with the included interviewer scripts, hint gating, and per-dimension grading (0–4). Then the [system-design case study](12-case-study-support-assistant.md) as a staged ask-then-reveal exercise.
 - **Mode 4 · Mastery & retest** — score honestly with the **0–4 scale** (0 cannot answer · 1 major errors · 2 basic/shallow · 3 correct with example · 4 correct with trade-off analysis). Illustrative targets: **≥80% overall, no competency below 60%** — learning targets, not hiring predictions. Retest only on *different* questions from the same competency; passing on remembered questions is void.
 
@@ -33,6 +33,7 @@ Individual references in [the consolidated question collection](questions/questi
 - [Resume and portfolio](08-ai-engineer-resume-and-portfolio-playbook.md) — communicate your own measured work truthfully.
 - [System-design exercises](09-real-world-case-studies.md) — illustrative architectures and validation requirements, not verified production deployments.
 - [Mock interviews](11-mock-interviews.md) — eight scripted rounds with grading rubrics and the mastery gate.
+- [Drill harness](drill/README.md) — the practice engine: timed, answer-hidden sessions over 416 anchored bank questions, with competency routing and seeded retests.
 - [Case study: support knowledge assistant](12-case-study-support-assistant.md) — a staged system-design exercise with sample A/B data and a model-selection matrix.
 
 For advanced preparation, use [the competency progression](../learning-paths/advanced-engineering.md). Bring dataset provenance, a reproducible baseline, failed experiments, authorization tests and operational measurements to a project discussion. Do not claim years of experience, benchmark performance or deployment outcomes that you cannot demonstrate.
