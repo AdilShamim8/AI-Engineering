@@ -200,6 +200,48 @@
   });
   fbQ.parentNode.insertBefore(chipHost, fbQ.nextSibling);
 })();
+
+/* ---- practice panel: local competency progress (no backend, no telemetry) ----
+   Storage: localStorage key "aieng-practice-progress" — a JSON object of
+   {competency: bool}. Persists in THIS browser only; clearing site data or
+   the button below erases it. Nothing is ever uploaded. */
+(function () {
+  var KEY = 'aieng-practice-progress';
+  var grid = document.getElementById('competency-grid');
+  var out = document.getElementById('practice-progress');
+  var reset = document.getElementById('practice-reset');
+  if (!grid || !out || !reset) return;
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function render(state) {
+    var done = 0, total = 0;
+    grid.querySelectorAll('input[type=checkbox]').forEach(function (cb) {
+      var k = cb.getAttribute('data-comp');
+      cb.checked = !!state[k];
+      total += 1; if (state[k]) done += 1;
+    });
+    out.textContent = done + ' of ' + total +
+      ' competencies marked at mastery (self-assessed 3+/4 with a retest)';
+  }
+  var state = load();
+  render(state);
+  grid.addEventListener('change', function (ev) {
+    var cb = ev.target;
+    if (cb.getAttribute && cb.getAttribute('data-comp')) {
+      state[cb.getAttribute('data-comp')] = cb.checked;
+      save(state); render(state);
+    }
+  });
+  reset.addEventListener('click', function () {
+    state = {}; save(state); render(state);
+  });
+})();
+
 </script>
 </body>
 </html>

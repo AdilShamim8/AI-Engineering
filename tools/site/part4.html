@@ -52,7 +52,49 @@
     <div class="sechead">
       <div class="kicker">§05 · Layer 3, the job</div>
       <h2>Interview preparation</h2>
-      <p class="lede">The complete track, now organized as a mastery system: four learning modes (learn · practice · mock · retest), a competency framework, 425 answered questions, ten fully-worked deep-dives, eight runnable coding labs, staged mock interviews, and a 30-day roadmap — plus negotiation and a resume playbook.</p>
+      <p class="lede">The complete track, now organized as a mastery system: four learning modes (learn · practice · mock · retest), a competency framework, 425 answered questions, ten fully-worked deep-dives, twenty runnable coding labs, staged mock interviews, and a 30-day roadmap — plus negotiation and a resume playbook.</p>
+    </div>
+
+    <div class="practice" id="practice-panel" style="margin:26px 0 8px;border:1px solid var(--rule-2);background:var(--paper)">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--rule)">
+        <div style="font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)">The working loop</div>
+        <div class="chain" style="margin-top:8px;font-size:13px">
+          <span class="step"><b>Learn</b></span><span class="arr">→</span>
+          <span class="step"><b>Recall</b></span><span class="arr">→</span>
+          <span class="step"><b>Implement</b></span><span class="arr">→</span>
+          <span class="step"><b>Test</b></span><span class="arr">→</span>
+          <span class="step"><b>Debug</b></span><span class="arr">→</span>
+          <span class="step"><b>Explain</b></span><span class="arr">→</span>
+          <span class="step"><b>Retest</b></span><span class="arr">→</span>
+          <span class="step"><b>Master</b></span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0">
+        <div style="padding:16px 22px;border-right:1px solid var(--rule)">
+          <div style="font-weight:600;margin-bottom:6px">Start practice</div>
+          <ol style="margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.8">
+            <li><a href="https://github.com/AdilShamim8/AI-Engineering/blob/main/interview/10-foundation-diagnostic.md">Take the 16-question diagnostic</a> — find your weakest competency</li>
+            <li><a href="https://github.com/AdilShamim8/AI-Engineering/blob/main/interview/drill/README.md">Run drill sessions</a> — <code style="font-family:var(--mono);font-size:12px">python3 interview/drill/drill.py session --competency E --n 5</code></li>
+            <li><a href="https://github.com/AdilShamim8/AI-Engineering/blob/main/labs/README.md">Implement the labs</a> — 20 tested exercises, stdlib-only</li>
+            <li><a href="https://github.com/AdilShamim8/AI-Engineering/blob/main/interview/11-mock-interviews.md">Mock rounds under time</a> — 8 scripted interviews with rubrics</li>
+          </ol>
+        </div>
+        <div style="padding:16px 22px">
+          <div style="font-weight:600;margin-bottom:6px">Competency milestones <span style="font-weight:400;font-size:11.5px;color:var(--ink-3)">(saved in this browser only)</span></div>
+          <div id="competency-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;margin-top:8px">
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="A"> <span>A · Programming &amp; CS</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="B"> <span>B · ML foundations</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="C"> <span>C · Deep learning &amp; LLMs</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="D"> <span>D · Applied AI engineering</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="E"> <span>E · Evaluation</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="F"> <span>F · Production</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="G"> <span>G · Safety &amp; security</span></label>
+            <label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-comp="H"> <span>H · Communication</span></label>
+          </div>
+          <div id="practice-progress" style="margin-top:10px;font-size:12.5px;color:var(--ink-2)"></div>
+          <button id="practice-reset" type="button" style="margin-top:10px;font:inherit;font-size:12px;padding:4px 12px;border:1px solid var(--rule-2);background:transparent;cursor:pointer">Clear local progress</button>
+        </div>
+      </div>
     </div>
 
     <div class="colo">
