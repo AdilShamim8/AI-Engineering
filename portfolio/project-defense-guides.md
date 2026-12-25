@@ -20,7 +20,7 @@ Verification method: `GET /repos/AdilShamim8/<name>` per repo (private flag and 
 
 ## 101 · LLM Playground — the API fluency project
 
-**What this project proves:** you can wrap a model API in honest production clothing — streaming, parameters, error paths — the [101 curriculum](../101_LLM-Literacy/02-Working-with-LLM-APIs/README.md)'s core.
+**What this project proves:** you can wrap a model API in honest production clothing — streaming, parameters, error paths — the [101 curriculum](../101_LLM-Literacy/01-LLM%20101/README.md)'s core.
 
 **The decision ladder to rehearse:**
 1. *"Why stream instead of returning the full response?"* — Perceived latency is first-token time (the [latency deep-dive](../interview/questions/00-deep-dives.md) arithmetic); also bounded memory on long generations.
