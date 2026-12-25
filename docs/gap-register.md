@@ -104,7 +104,7 @@
 - **Proposed implementation (Workstream H):** a "practice" panel wired to the drill harness data (competency counts, where to start), a client-side progress model with documented localStorage persistence and privacy limits, keyboard-verified, reduced-motion-safe. Preserve the visual identity; no redesign of functioning pages.
 - **Acceptance criteria:** rendered site contains the workflow surface; progress persists locally and is documented as local-only; keyboard nav and reduced motion re-validated; count gate stays green.
 - **Verification:** build + browser checks (mobile/desktop/keyboard/console).
-- **Status:** open (Workstream H).
+- **Status:** **CLOSED 2026-12-25** — practice panel shipped (`tools/site/part4.html` + `part5.html`): the Learn→Retest→Master loop, drill/labs/mock starter steps, 8 self-assessed competency milestones in localStorage (documented local-only; reset button). Browser-verified live: mobile 390px and desktop 1440px with zero horizontal overflow, checkbox persistence to `aieng-practice-progress`, progress text updates, reset clears, keyboard focus visible, zero console errors. One operational note recorded honestly: the CDN serves a briefly-stale copy after a Pages build — cache-busted URLs verify against origin.
 
 ## G-11 · No development conventions document — VERIFIED, P2
 
