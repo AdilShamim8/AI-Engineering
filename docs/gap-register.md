@@ -23,8 +23,8 @@
 - **Learner impact:** indirect but material: contributors (including the owner from another machine) can break labs or counts without noticing; published counts can drift.
 - **Proposed implementation:** `.github/workflows/ci.yml` running the three gates on every push/PR, using the same Python the repo documents (3.10+, stdlib-only gates; no pip install needed for labs).
 - **Acceptance criteria:** CI green on `main`; red when a test is broken.
-- **Verification:** Actions API shows the workflow and its conclusion; a deliberate red-run is not required (the workflow's first run on a known-good HEAD is the smoke test).
-- **Status:** open (Workstream I).
+- **Verification:** Actions API shows the workflow and its conclusion; the first run WAS the smoke test — and it caught a real bug: the doc checker's `markdown-it-py` dependency was undeclared (present in the dev sandbox, absent on a clean runner). Fixed by installing `research/requirements.txt` (pinned) in CI; second run green.
+- **Status:** **CLOSED 2026-12-25** — `.github/workflows/ci.yml` runs the lab suite, doc checker, count gate, and site build on every push and PR. First-run failure (undeclared dep) → fixed → green at `51858a9`.
 
 ## G-03 · No changelog or release notes — VERIFIED, P1
 
