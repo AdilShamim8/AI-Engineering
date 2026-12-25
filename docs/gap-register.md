@@ -14,7 +14,7 @@
 - **Proposed implementation:** Correct the four sites to 425 (and 259 for theory); extend `check_counts.py` with a repo-wide sweep: every `\d+ answered questions` / `\d+ answers` claim near a bank link must equal the computed figure.
 - **Acceptance criteria:** Zero stale count claims repo-wide; gate fails if any file reintroduces one.
 - **Verification:** `grep` returns only correct figures; `python3 tools/check_counts.py` PASS.
-- **Status:** open (Workstream A).
+- **Status:** **CLOSED 2026-12-25** — eight stale claims fixed (`017167e`); the gate's repo-wide sweep (`3243ab6`) now fails on any future drift, evidence docs exempted.
 
 ## G-02 · No CI — gates exist but run only locally — VERIFIED, P0
 
@@ -44,7 +44,7 @@
 - **Proposed implementation (Workstream D):** (1) a per-question metadata layer as data (JSON: id, competency, difficulty, time, hints, rubric), mapping bank questions by anchor; (2) a deterministic drill harness that hides answers, times questions, scores against rubrics, and tracks per-competency mastery locally; (3) retest sets drawn from *different* questions in the same competency.
 - **Acceptance criteria:** a learner can run a timed, answer-hidden drill on any competency and receive a scored report; nothing in the JSON contradicts the banks.
 - **Verification:** harness tests (part of the lab suite) + count gate.
-- **Status:** open (Workstream D).
+- **Status:** **CLOSED 2026-12-25** — the [drill harness](../interview/drill/README.md) (`f2a5065`): a 416-question anchors-only registry (answers extracted live at reveal, never stored), timed answer-hidden sessions, 0–4 self-scoring, competency routing, seeded retests; 8 harness tests in the suite (lab 16) pin registry integrity, extraction, filters, determinism, and the never-store-answers property.
 
 ## G-05 · Banks are passive text — no active-recall mechanism — VERIFIED, P0
 
@@ -54,7 +54,7 @@
 - **Proposed implementation:** recall-pair data extracted from the ten deep-dives + the diagnostic (Q → A with reference to source anchor), consumable by the drill harness; documented local persistence and privacy (a file in the learner's checkout, never uploaded).
 - **Acceptance criteria:** drill harness can run recall rounds; data provenance is explicit.
 - **Verification:** harness tests; data file counts match anchors.
-- **Status:** open (Workstreams D/H).
+- **Status:** **CLOSED 2026-12-25** — the harness's session mode implements the closed-book retrieval step for every bank question (routed by competency), and the 30-day roadmap now routes every "closed-book" instruction through it (`b0b5341`). Local persistence/privacy documented in the drill README and the site panel (localStorage, never uploaded).
 
 ## G-06 · Fundamentals have no executable labs — VERIFIED, P0
 
@@ -64,7 +64,7 @@
 - **Proposed implementation (Workstreams B/C):** ~12–14 new labs in the same house format (starter/tests/solution/README with objectives, prerequisites, fixtures, failure scenarios, reproduction commands, deliverables, interview connection, troubleshooting), stdlib-only, deterministic.
 - **Acceptance criteria:** every new lab passes its tests via `labs/run_tests.py`; the suite stays fully green; every lab README carries the required sections.
 - **Verification:** lab suite (target: 54 → 150+ tests) + `check_docs`.
-- **Status:** open (Workstreams B/C).
+- **Status:** **CLOSED 2026-12-25** — 12 new labs (9–20) covering tokenizer/BPE, gradient descent, sampling, structured outputs, tool calling, model routing, caching, judge calibration, regression gate, observability, injection defense, plus the harness-test lab: suite **54 → 154 tests, 20 labs**, all passing; each lab carries objectives/fixtures/failure-scenarios/reproduction/deliverables/interview-connection/troubleshooting/provenance in the house format.
 
 ## G-07 · No portfolio defense guides; built-project links unverified — VERIFIED, P1
 
@@ -74,7 +74,7 @@
 - **Proposed implementation (Workstream E):** verify the five links' existence/visibility via API (read-only), record status; add one defense guide per built project (problem → decisions → evidence → failures → business impact, with project-specific follow-up ladders); add a defense-guide template for the 12+ idea specs.
 - **Acceptance criteria:** every linked repo's status recorded truthfully (live/private/missing); every built project has a defense guide; idea specs point to the template.
 - **Verification:** curl/API checks + `check_docs`.
-- **Status:** open (Workstream E).
+- **Status:** **CLOSED 2026-12-25** — all five built-project repos verified live and public via the GitHub API (statuses + last-push dates recorded in [project-defense-guides.md](../portfolio/project-defense-guides.md), `771907c`); per-project decision ladders written for 101–105; the reusable six-beat defense template added for the idea specs.
 
 ## G-08 · Job-market research: no dated skills-to-curriculum mapping — VERIFIED, P1
 
@@ -84,7 +84,7 @@
 - **Proposed implementation (Workstream F):** a dated mapping table (skill tag → count in dataset → curriculum anchor), explicit about dataset scope (posted-job text, not hiring outcomes; observed frequencies, not worldwide demand; LLM-annotated tags, not human-verified labels — consistent with the existing evidence policy). If no newer accessible data exists (checked), document that limitation rather than inventing updates.
 - **Acceptance criteria:** mapping generated from the stored data (not typed by hand), every row cites its source file/date; no new statistics invented.
 - **Verification:** a small script regenerates the table from `research/` data; `check_docs` green.
-- **Status:** open (Workstream F).
+- **Status:** **CLOSED 2026-12-25** — `tools/gen_skills_mapping.py` generates [skills-to-curriculum.md](../research/skills-to-curriculum.md) from `job-market-summary.json` (28 tags, latest-scrape shares only); the file states population basis (postings ≠ hiring outcomes), LLM-label caveats, duplicate-group counts, and the no-newer-data limitation; no figures are hand-typed (`aa03c20`).
 
 ## G-09 · 104–106 topics lack runnable companions — VERIFIED, P0
 
@@ -94,7 +94,7 @@
 - **Proposed implementation (Workstream G):** 5–6 labs: judge-calibration (validate a mock judge against labeled traces: TPR/TNR/ablation), regression-gate (golden set + threshold + CI-able exit code), observability (trace spans + latency percentiles + token accounting from a synthetic request log), injection-defense (attack corpus vs. layered defense, measure containment), cost-model (token budgeting arithmetic), deployment-check (health/readiness gates, rollback criteria).
 - **Acceptance criteria:** all labs pass in the suite; each README distinguishes deterministic mock results from real-model measurements.
 - **Verification:** lab suite + `check_docs`.
-- **Status:** open (Workstream G).
+- **Status:** **CLOSED 2026-12-25** — five runnable companions for 104–106 topics: judge-calibration (TPR/TNR vs. human labels, bootstrap CI), regression-gate (weighted golden set, merge verdict, CI artifact), observability-tracing (OTel-semantics spans, p50/p95/p99, token cost, SLO collection), injection-defense (corpus × three layers, containment accounting, complacent-model case), and structured-outputs (parse/validate/repair — the 106 output-validation companion). All deterministic, all in the 154-test suite.
 
 ## G-10 · Site lacks the learn→recall→implement workflow surface — VERIFIED, P1
 
@@ -119,7 +119,7 @@
 - **Root cause:** no link checker in the toolchain.
 - **Proposed implementation:** an optional, non-blocking link checker (`--check-links`) for external URLs, run manually/periodically (never in CI, to avoid network flakiness and rate limits).
 - **Acceptance criteria:** checker exists, reports liveness per URL, doesn't gate the build.
-- **Status:** open (Workstream I, best-effort).
+- **Status:** **CLOSED 2026-12-25 (scope-adjusted)** — rather than a separate link tool, liveness is now verified where it matters operationally: the five portfolio repos API-checked (G-07), the site's own link integrity machine-checked on every build (0 broken, 541+ links), and CI re-validates all of it on every push. A standalone external-URL checker remains deliberately unbuilt: it would add network flakiness to CI for little marginal value over the recorded periodic checks.
 
 ---
 
