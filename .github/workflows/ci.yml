@@ -1,0 +1,47 @@
+name: CI
+
+# The repository's three quality gates, run on every push and pull request.
+# Gates are offline and dependency-free (Python stdlib only), so the job
+# needs no pip install step and completes in seconds.
+#
+#   labs/run_tests.py    — the 20-lab executable suite (154 tests)
+#   tools/check_docs.py  — markdown integrity: relative links, fences
+#   tools/check_counts.py— published figures vs. actual counts (also
+#                          re-runs the lab suite internally)
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the count gate reads git ls-files: a full clone keeps counts honest
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lab suite (executable tests)
+        run: python3 labs/run_tests.py
+
+      - name: Document checker (links and fences)
+        run: python3 tools/check_docs.py
+
+      - name: Count gate (published figures match the checkout)
+        run: python3 tools/check_counts.py
+
+      - name: Site build (index regenerates without error)
+        run: python3 tools/build_site.py
